@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DM Companion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DM Companion — theme system (dragon · parchment · arcane · minimal)
+   ============================================================ */
+:root,
+[data-theme="dragon"] {
+  --bg-0: #120d0a; --bg-1: #1b1411; --bg-2: #241a15; --bg-3: #2f2219;
+  --line: #3d2c20; --line-soft: #2c2017;
+  --text: #f1e4d2; --text-dim: #b59c83; --text-faint: #7a6450;
+  --accent: #e8742c; --accent-2: #c8392a; --accent-soft: rgba(232,116,44,0.14);
+  --gold: #e7b765; --jade: #6fae84; --danger: #d3503e;
+  --glow: 0 0 28px rgba(232,116,44,0.32);
+  --shadow: 0 18px 50px rgba(0,0,0,0.55); --shadow-sm: 0 6px 18px rgba(0,0,0,0.4);
+  --banner: linear-gradient(135deg, #3a2417, #241712 60%, #1a1f24);
+  --metal: linear-gradient(160deg, #e8b765, #b8842f 45%, #e8b765 90%);
+  color-scheme: dark;
+}
+[data-theme="parchment"] {
+  --bg-0: #d8c8a4; --bg-1: #efe3c6; --bg-2: #f6eed8; --bg-3: #fcf6e6;
+  --line: #d2bf95; --line-soft: #ddcba3;
+  --text: #2c2114; --text-dim: #6e5a3c; --text-faint: #a88f63;
+  --accent: #9c3b1f; --accent-2: #7a2a16; --accent-soft: rgba(156,59,31,0.12);
+  --gold: #b07d2a; --jade: #4f7a4a; --danger: #9c3b1f;
+  --glow: 0 0 0 rgba(0,0,0,0);
+  --shadow: 0 14px 40px rgba(80,55,20,0.22); --shadow-sm: 0 5px 16px rgba(80,55,20,0.16);
+  --banner: linear-gradient(135deg, #e2cfa0, #f0e4c4 60%, #d9c8a0);
+  --metal: linear-gradient(160deg, #d6b25a, #a5781f 45%, #d6b25a 90%);
+  color-scheme: light;
+}
+[data-theme="arcane"] {
+  --bg-0: #0c0a1e; --bg-1: #15122e; --bg-2: #1d1840; --bg-3: #281f55;
+  --line: #392e6e; --line-soft: #271f4d;
+  --text: #ece8ff; --text-dim: #a89ce0; --text-faint: #6c609e;
+  --accent: #8a6cff; --accent-2: #5c8aff; --accent-soft: rgba(138,108,255,0.16);
+  --gold: #6fe6ff; --jade: #56d9b0; --danger: #ff6a8a;
+  --glow: 0 0 30px rgba(138,108,255,0.42);
+  --shadow: 0 18px 50px rgba(0,0,0,0.6); --shadow-sm: 0 6px 18px rgba(0,0,0,0.45);
+  --banner: linear-gradient(135deg, #271f55, #15122e 55%, #1a2c55);
+  --metal: linear-gradient(160deg, #9fe9ff, #6f8cff 45%, #9fe9ff 90%);
+  color-scheme: dark;
+}
+[data-theme="minimal"] {
+  --bg-0: #e6e3dc; --bg-1: #f6f4ef; --bg-2: #ffffff; --bg-3: #ffffff;
+  --line: #e2ded4; --line-soft: #ece9e1;
+  --text: #1a1a18; --text-dim: #6a675f; --text-faint: #a3a097;
+  --accent: #2a6fdb; --accent-2: #1d56b0; --accent-soft: rgba(42,111,219,0.10);
+  --gold: #b8902f; --jade: #2e8a5b; --danger: #d0402e;
+  --glow: 0 0 0 rgba(0,0,0,0);
+  --shadow: 0 12px 36px rgba(20,20,20,0.10); --shadow-sm: 0 4px 14px rgba(20,20,20,0.07);
+  --banner: linear-gradient(135deg, #eef1f6, #ffffff 60%, #eef0f3);
+  --metal: linear-gradient(160deg, #cfcabb, #a8a294 45%, #cfcabb 90%);
+  color-scheme: light;
+}
+[data-theme="cyberpunk"] {
+  --bg-0: #0a0a12; --bg-1: #111120; --bg-2: #1a1a2e; --bg-3: #22223a;
+  --line: #2e2e52; --line-soft: #1e1e38;
+  --text: #e0e4ff; --text-dim: #9a9ec8; --text-faint: #5c5f88;
+  --accent: #ff2a6d; --accent-2: #d61e8c; --accent-soft: rgba(255,42,109,0.16);
+  --gold: #05d9e8; --jade: #01ff89; --danger: #ff2a6d;
+  --glow: 0 0 32px rgba(255,42,109,0.45);
+  --shadow: 0 18px 50px rgba(0,0,0,0.65); --shadow-sm: 0 6px 18px rgba(0,0,0,0.5);
+  --banner: linear-gradient(135deg, #1a1a3e, #0d0d1a 55%, #1e0a2e);
+  --metal: linear-gradient(160deg, #05d9e8, #ff2a6d 45%, #05d9e8 90%);
+  color-scheme: dark;
+}
+[data-theme="forest"] {
+  --bg-0: #0b1a0e; --bg-1: #132216; --bg-2: #1a2e1e; --bg-3: #223a26;
+  --line: #2d4a30; --line-soft: #1f3522;
+  --text: #d8eadb; --text-dim: #8fb896; --text-faint: #5a7e5f;
+  --accent: #4ebd6a; --accent-2: #2d8a45; --accent-soft: rgba(78,189,106,0.16);
+  --gold: #d4a840; --jade: #6fce8a; --danger: #d95040;
+  --glow: 0 0 28px rgba(78,189,106,0.35);
+  --shadow: 0 18px 50px rgba(0,0,0,0.55); --shadow-sm: 0 6px 18px rgba(0,0,0,0.4);
+  --banner: linear-gradient(135deg, #1a3a1e, #132216 55%, #1e3a2a);
+  --metal: linear-gradient(160deg, #8ad4a0, #4ebd6a 45%, #8ad4a0 90%);
+  color-scheme: dark;
+}
+[data-theme="swamp"] {
+  --bg-0: #0e0e0e; --bg-1: #181818; --bg-2: #222222; --bg-3: #2c2c2c;
+  --line: #3a3a3a; --line-soft: #2a2a2a;
+  --text: #c8c8c0; --text-dim: #8a8a82; --text-faint: #5c5c56;
+  --accent: #7a8a44; --accent-2: #5a6a30; --accent-soft: rgba(122,138,68,0.16);
+  --gold: #9a8a50; --jade: #5a7a4a; --danger: #8a4a3a;
+  --glow: 0 0 20px rgba(122,138,68,0.25);
+  --shadow: 0 18px 50px rgba(0,0,0,0.65); --shadow-sm: 0 6px 18px rgba(0,0,0,0.5);
+  --banner: linear-gradient(135deg, #222218, #181818 55%, #1e2218);
+  --metal: linear-gradient(160deg, #8a8a60, #5a6a30 45%, #8a8a60 90%);
+  color-scheme: dark;
+}
+[data-theme="candy"] {
+  --bg-0: #f5e8f0; --bg-1: #fff0f8; --bg-2: #fff6fb; --bg-3: #ffffff;
+  --line: #f0c8dd; --line-soft: #f5d8e8;
+  --text: #3a1a2e; --text-dim: #8a5a72; --text-faint: #b88a9e;
+  --accent: #e84a9a; --accent-2: #c42a7a; --accent-soft: rgba(232,74,154,0.12);
+  --gold: #d07abb; --jade: #6ab88a; --danger: #e84a5a;
+  --glow: 0 0 24px rgba(232,74,154,0.28);
+  --shadow: 0 12px 36px rgba(100,30,60,0.12); --shadow-sm: 0 4px 14px rgba(100,30,60,0.08);
+  --banner: linear-gradient(135deg, #fce4f0, #fff0f8 60%, #f8daea);
+  --metal: linear-gradient(160deg, #f0a0d0, #e84a9a 45%, #f0a0d0 90%);
+  color-scheme: light;
+}
+[data-theme="embers"] {
+  --bg-0: #0a0404; --bg-1: #140a08; --bg-2: #1e100c; --bg-3: #2a1610;
+  --line: #3e1a12; --line-soft: #2c130e;
+  --text: #f0d0c0; --text-dim: #b08070; --text-faint: #7a5040;
+  --accent: #ff4422; --accent-2: #cc2200; --accent-soft: rgba(255,68,34,0.18);
+  --gold: #ff8c44; --jade: #cc6644; --danger: #ff2200;
+  --glow: 0 0 36px rgba(255,68,34,0.5);
+  --shadow: 0 18px 50px rgba(0,0,0,0.7); --shadow-sm: 0 6px 18px rgba(0,0,0,0.55);
+  --banner: linear-gradient(135deg, #2a1008, #140a08 55%, #301410);
+  --metal: linear-gradient(160deg, #ff8c44, #ff4422 45%, #ff8c44 90%);
+  color-scheme: dark;
+}
+[data-theme="cave"] {
+  --bg-0: #0c0e10; --bg-1: #141820; --bg-2: #1c222c; --bg-3: #242c38;
+  --line: #2e3a48; --line-soft: #222c38;
+  --text: #c0c8d0; --text-dim: #7a8898; --text-faint: #4e5a6a;
+  --accent: #5a8aaa; --accent-2: #3e6a88; --accent-soft: rgba(90,138,170,0.16);
+  --gold: #a0906a; --jade: #5a8a6a; --danger: #aa5a4a;
+  --glow: 0 0 22px rgba(90,138,170,0.28);
+  --shadow: 0 18px 50px rgba(0,0,0,0.6); --shadow-sm: 0 6px 18px rgba(0,0,0,0.45);
+  --banner: linear-gradient(135deg, #1c2430, #141820 55%, #1a2028);
+  --metal: linear-gradient(160deg, #8a9aaa, #5a6a7a 45%, #8a9aaa 90%);
+  color-scheme: dark;
+}
+[data-theme="darkroyal"] {
+  --bg-0: #08080a; --bg-1: #101014; --bg-2: #1a1a20; --bg-3: #22222a;
+  --line: #2e2e38; --line-soft: #1e1e26;
+  --text: #e8e4d8; --text-dim: #a09880; --text-faint: #6a6450;
+  --accent: #d4aa40; --accent-2: #b08820; --accent-soft: rgba(212,170,64,0.16);
+  --gold: #e8c860; --jade: #8aaa60; --danger: #c04a3a;
+  --glow: 0 0 30px rgba(212,170,64,0.4);
+  --shadow: 0 18px 50px rgba(0,0,0,0.7); --shadow-sm: 0 6px 18px rgba(0,0,0,0.55);
+  --banner: linear-gradient(135deg, #1a1814, #101014 55%, #1e1a12);
+  --metal: linear-gradient(160deg, #e8c860, #d4aa40 45%, #e8c860 90%);
+  color-scheme: dark;
+}
+[data-theme="whiteroyal"] {
+  --bg-0: #e8e4dc; --bg-1: #f4f0e8; --bg-2: #faf8f2; --bg-3: #ffffff;
+  --line: #d8d0c0; --line-soft: #e4dcd0;
+  --text: #1a1810; --text-dim: #6a6450; --text-faint: #a09880;
+  --accent: #b89030; --accent-2: #9a7420; --accent-soft: rgba(184,144,48,0.12);
+  --gold: #d4aa40; --jade: #6a9a50; --danger: #c05040;
+  --glow: 0 0 0 rgba(0,0,0,0);
+  --shadow: 0 12px 36px rgba(40,30,10,0.14); --shadow-sm: 0 4px 14px rgba(40,30,10,0.08);
+  --banner: linear-gradient(135deg, #efe8d8, #f8f4ec 60%, #e8e0d0);
+  --metal: linear-gradient(160deg, #d4aa40, #b89030 45%, #d4aa40 90%);
+  color-scheme: light;
+}
+[data-density="compact"] { --pad: 12px; --gap: 10px; --row: 38px; --fs: 14px; --radius: 10px; }
+[data-density="regular"] { --pad: 18px; --gap: 14px; --row: 46px; --fs: 15px; --radius: 14px; }
+[data-density="comfy"]   { --pad: 24px; --gap: 20px; --row: 56px; --fs: 16px; --radius: 18px; }
+:root { --pad: 18px; --gap: 14px; --row: 46px; --fs: 15px; --radius: 14px; }
+[data-anim="off"] * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+[data-anim="subtle"] { --motion: 0.55; }
+[data-anim="full"]   { --motion: 1; }
+:root { --motion: 1; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #0a0807; }
+#root { height: 100%; }
+
+.dmc { font-family: "Spectral", Georgia, serif; color: var(--text); font-size: var(--fs); -webkit-font-smoothing: antialiased; }
+.dmc h1, .dmc h2, .dmc h3, .display { font-family: "Cinzel", serif; font-weight: 600; letter-spacing: 0.01em; margin: 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.kicker { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-faint); }
+.tex::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.04; mix-blend-mode: overlay; z-index: 0;
+}
+.panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }
+.panel-raised { background: var(--bg-3); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.btn {
+  font-family: "Spectral", serif; font-size: 14px; color: var(--text);
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: transform calc(120ms * var(--motion)) ease, background calc(160ms * var(--motion)) ease, border-color 160ms ease, box-shadow 160ms ease;
+  user-select: none;
+}
+.btn:hover { background: var(--bg-3); border-color: var(--accent); transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-primary { background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-color: var(--accent-2); color: #fff; font-weight: 600; box-shadow: 0 6px 18px -4px var(--accent); }
+.btn-primary:hover { box-shadow: 0 10px 26px -6px var(--accent), var(--glow); border-color: var(--accent); }
+.btn-danger { background: linear-gradient(180deg, var(--danger), color-mix(in srgb, var(--danger) 70%, #000)); border-color: var(--danger); color: #fff; font-weight: 600; box-shadow: 0 6px 18px -4px var(--danger); }
+.btn-danger:hover { box-shadow: 0 10px 26px -6px var(--danger); border-color: var(--danger); }
+.btn-ghost { background: transparent; }
+.btn-ghost:hover { background: var(--accent-soft); }
+.btn-icon { padding: 9px; width: 38px; height: 38px; justify-content: center; }
+.tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-dim); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.tag-accent { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.tag-gold { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+.tag-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+.tag-jade { color: var(--jade); border-color: color-mix(in srgb, var(--jade) 50%, transparent); }
+.rule { height: 1px; border: none; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 14px 0; }
+.rule-gold { display: flex; align-items: center; gap: 12px; color: var(--gold); font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+.rule-gold::before, .rule-gold::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 60%, transparent), transparent); }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+.scroll::-webkit-scrollbar-track { background: transparent; }
+.ph { position: relative; background: repeating-linear-gradient(45deg, var(--line-soft) 0 10px, transparent 10px 20px), var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ph-label { position: absolute; left: 10px; bottom: 8px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text-faint); background: var(--bg-2); padding: 2px 7px; border-radius: 5px; }
+.meter { height: 8px; border-radius: 999px; background: var(--bg-1); border: 1px solid var(--line); overflow: hidden; position: relative; }
+.meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width calc(450ms * var(--motion)) cubic-bezier(.2,.8,.2,1); }
+.dmc :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stepper-val { font-family: "JetBrains Mono", monospace; background: transparent; border: none; color: var(--text); width: 3.2ch; text-align: center; font-size: 15px; -moz-appearance: textfield; }
+.stepper-val::-webkit-outer-spin-button, .stepper-val::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.game-select { font-family: "Spectral", serif; font-size: 13px; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; cursor: pointer; outline: none; max-width: 200px; }
+@keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: var(--mote-op, 0.5); } 90% { opacity: var(--mote-op, 0.5); } 100% { transform: translateY(-120px) scale(0.3); opacity: 0; } }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes modalIn { from { transform: translateY(12px) scale(0.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+/* v3 additions */
+@keyframes timerPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.session-timer { font-variant-numeric: tabular-nums; }
+.session-timer.running .timer-dot { animation: timerPulse 1s ease infinite; }
+/* Mobile responsive */
+@media (max-width: 900px) {
+  .dmc-grid-4 { grid-template-columns: repeat(2,1fr) !important; }
+  .dmc-grid-2 { grid-template-columns: 1fr !important; }
+  .dmc-sidebar { width: 240px !important; min-width: 240px !important; }
+  .dmc-hero-title { font-size: 28px !important; }
+}
+@media (max-width: 600px) {
+  .dmc-grid-4 { grid-template-columns: 1fr !important; }
+  .dmc-sidebar { width: 200px !important; min-width: 200px !important; }
+  .dmc-hero-title { font-size: 22px !important; }
+  .dmc-tab-bar { padding: 5px !important; }
+  .dmc-tab-bar .tabbtn { padding: 6px 10px !important; min-width: 48px !important; }
+  .dmc-tab-bar .dice-fab { width: 44px !important; height: 44px !important; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useRef, useEffect, useCallback, useContext, createContext, useMemo } = React;
+
+/* ============================================================
+   Dice-roll sound (unchanged from v2)
+   ============================================================ */
+let _audioCtx = null;
+function getAudioCtx() { if (!_audioCtx) { try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { _audioCtx = null; } } return _audioCtx; }
+function playDiceSound(enabled) {
+  if (!enabled) return; const ac = getAudioCtx(); if (!ac) return;
+  if (ac.state === "suspended") { try { ac.resume(); } catch (e) {} }
+  const now = ac.currentTime; const clacks = 6 + Math.floor(Math.random() * 4); let t = now;
+  for (let i = 0; i < clacks; i++) { t += 0.04 + Math.random() * 0.045; const dur = 0.055; const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * dur), ac.sampleRate); const ch = buf.getChannelData(0); for (let s = 0; s < ch.length; s++) { ch[s] = (Math.random() * 2 - 1) * Math.pow(1 - s / ch.length, 2.2); } const src = ac.createBufferSource(); src.buffer = buf; const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900 + Math.random() * 2200; bp.Q.value = 0.7; const gn = ac.createGain(); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.10 + Math.random() * 0.10, t + 0.004); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(bp); bp.connect(gn); gn.connect(ac.destination); src.start(t); src.stop(t + dur); }
+  const t2 = t + 0.05; const osc = ac.createOscillator(); osc.type = "sine"; osc.frequency.setValueAtTime(190, t2); osc.frequency.exponentialRampToValueAtTime(68, t2 + 0.2); const g2 = ac.createGain(); g2.gain.setValueAtTime(0.0001, t2); g2.gain.exponentialRampToValueAtTime(0.16, t2 + 0.02); g2.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.28); osc.connect(g2); g2.connect(ac.destination); osc.start(t2); osc.stop(t2 + 0.3);
+}
+
+/* ============================================================
+   Constants
+   ============================================================ */
+const CODEX_CATS = [
+  { key: "chapters", label: "Chapters", icon: "book" },
+  { key: "quests", label: "Quests", icon: "scroll" },
+  { key: "npcs", label: "NPCs", icon: "eye" },
+  { key: "locations", label: "Locations", icon: "map" },
+  { key: "factions", label: "Factions", icon: "flag" },
+];
+const THEMES = [
+  { key: "dragon", name: "Dragon", desc: "ember · obsidian · scale", swatch: ["#1b1411", "#e8742c", "#e7b765"] },
+  { key: "parchment", name: "Parchment", desc: "warm cream · ink · rust", swatch: ["#efe3c6", "#9c3b1f", "#b07d2a"] },
+  { key: "arcane", name: "Arcane Crystal", desc: "violet · silver glow · cyan", swatch: ["#15122e", "#8a6cff", "#6fe6ff"] },
+  { key: "minimal", name: "Minimal Modern", desc: "off-white · graphite · blue", swatch: ["#f6f4ef", "#2a6fdb", "#1a1a18"] },
+  { key: "cyberpunk", name: "Cyberpunk", desc: "neon pink · electric cyan · void", swatch: ["#111120", "#ff2a6d", "#05d9e8"] },
+  { key: "forest", name: "Forest Green", desc: "deep moss · emerald · bark", swatch: ["#132216", "#4ebd6a", "#d4a840"] },
+  { key: "swamp", name: "Swamp", desc: "charcoal · muted olive · ash", swatch: ["#181818", "#7a8a44", "#9a8a50"] },
+  { key: "candy", name: "Candy Fantasy", desc: "pink · white · bubblegum", swatch: ["#fff0f8", "#e84a9a", "#d07abb"] },
+  { key: "embers", name: "Embers", desc: "black · crimson · flame", swatch: ["#140a08", "#ff4422", "#ff8c44"] },
+  { key: "cave", name: "Cave", desc: "slate · stone blue · dim gold", swatch: ["#141820", "#5a8aaa", "#a0906a"] },
+  { key: "darkroyal", name: "Dark Royalty", desc: "black · regal gold · ivory", swatch: ["#101014", "#d4aa40", "#e8c860"] },
+  { key: "whiteroyal", name: "White Royalty", desc: "ivory · polished gold · cream", swatch: ["#f4f0e8", "#b89030", "#d4aa40"] },
+];
+const ENC_THRESHOLDS = { easy: 1100, medium: 2200, hard: 3300, deadly: 4900 };
+const DICE = ["d4", "d6", "d8", "d10", "d12", "d20", "d100"];
+const SIDES = { d4: 4, d6: 6, d8: 8, d10: 10, d12: 12, d20: 20, d100: 100 };
+function rollDie(n) { return 1 + Math.floor(Math.random() * n); }
+const DND_CLASSES = ["Barbarian","Bard","Cleric","Druid","Fighter","Monk","Paladin","Ranger","Rogue","Sorcerer","Warlock","Wizard","Artificer","Blood Hunter"];
+const COMMON_CONDITIONS = ["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Exhaustion","Concentrating","Blessed","Hexed","Raging","Hasted"];
+const NOTE_CATS = ["session","plot","location","rules","lore","character","item","note"];
+const NOTE_COLORS = [
+  { value: "var(--accent)", label: "Ember" },
+  { value: "var(--gold)", label: "Gold" },
+  { value: "var(--jade)", label: "Jade" },
+  { value: "var(--accent-2)", label: "Crimson" },
+  { value: "var(--text-dim)", label: "Muted" },
+];
+
+/* ============================================================
+   Random Fantasy Name Generator
+   ============================================================ */
+const NAME_PREFIXES = ["Ael","Aer","Ash","Bal","Bel","Bri","Cor","Cyn","Dar","Del","Dor","Eld","Eth","Fae","Fen","Gal","Gil","Gor","Hel","Ild","Jas","Kel","Kor","Lir","Lor","Mal","Mir","Mor","Nar","Nor","Orn","Per","Qil","Rah","Rav","Rin","Sar","Sel","Sha","Syl","Tal","Tav","Thi","Tor","Ulf","Val","Ven","Vor","Wyr","Xan","Yar","Zel","Zor"];
+const NAME_SUFFIXES = ["ach","ain","ak","al","am","an","ar","as","ath","dar","dor","el","en","er","eth","ian","iel","in","ion","ir","is","ith","or","oth","ra","ren","ric","rin","ron","ros","th","thar","wen","wynn","yn"];
+const NAME_TITLES = ["the Bold","the Wise","Ironhand","Stormcaller","Nightbane","Shadowmere","the Pale","Duskwalker","Firebrand","the Unyielding","Thornheart","Ashborn","Frostweaver","the Grim","Starseeker","Bonechill","the Wanderer","Sunshard"];
+function generateName(withTitle = false) {
+  const pre = NAME_PREFIXES[Math.floor(Math.random() * NAME_PREFIXES.length)];
+  const suf = NAME_SUFFIXES[Math.floor(Math.random() * NAME_SUFFIXES.length)];
+  let name = pre + suf;
+  name = name[0].toUpperCase() + name.slice(1);
+  if (withTitle && Math.random() > 0.5) name += " " + NAME_TITLES[Math.floor(Math.random() * NAME_TITLES.length)];
+  return name;
+}
+
+/* ============================================================
+   Dice expression parser (unchanged from v2)
+   ============================================================ */
+function parseDiceExpr(expr) {
+  const cleaned = expr.replace(/\s+/g, "").toLowerCase();
+  const groupRegex = /(\d*)d(\d+)(?:(kh|kl|dh|dl)(\d+))?/g;
+  let modStr = cleaned.replace(groupRegex, "##"); let modifier = 0;
+  const modMatch = modStr.match(/[+\-]\d+/g);
+  if (modMatch) modifier = modMatch.reduce((s, m) => s + parseInt(m, 10), 0);
+  const groups = []; let match;
+  while ((match = groupRegex.exec(cleaned)) !== null) {
+    const count = parseInt(match[1] || "1", 10); const sides = parseInt(match[2], 10);
+    const keepMode = match[3] || null; const keepN = match[4] ? parseInt(match[4], 10) : 0;
+    const rolls = []; for (let i = 0; i < count; i++) rolls.push(rollDie(sides));
+    let kept = [...rolls]; let dropped = [];
+    if (keepMode && keepN > 0 && keepN < count) {
+      const sorted = [...rolls].map((v, i) => ({ v, i }));
+      if (keepMode === "kh") { sorted.sort((a, b) => b.v - a.v); kept = sorted.slice(0, keepN).map(x => x.v); dropped = sorted.slice(keepN).map(x => x.v); }
+      else if (keepMode === "kl") { sorted.sort((a, b) => a.v - b.v); kept = sorted.slice(0, keepN).map(x => x.v); dropped = sorted.slice(keepN).map(x => x.v); }
+      else if (keepMode === "dl") { sorted.sort((a, b) => a.v - b.v); dropped = sorted.slice(0, keepN).map(x => x.v); kept = sorted.slice(keepN).map(x => x.v); }
+      else if (keepMode === "dh") { sorted.sort((a, b) => b.v - a.v); dropped = sorted.slice(0, keepN).map(x => x.v); kept = sorted.slice(keepN).map(x => x.v); }
+    }
+    groups.push({ dice: count, sides, rolls, kept, dropped, mode: keepMode });
+  }
+  if (groups.length === 0) return null;
+  const subtotal = groups.reduce((s, gr) => s + gr.kept.reduce((a, b) => a + b, 0), 0);
+  const total = subtotal + modifier;
+  const isD20Single = groups.length === 1 && groups[0].sides === 20 && groups[0].dice === 1;
+  const mainRoll = isD20Single ? groups[0].kept[0] : null;
+  return { groups, modifier, total, isCrit: mainRoll === 20, isNat1: mainRoll === 1, expr: cleaned };
+}
+
+/* ============================================================
+   Session Timer Hook
+   ============================================================ */
+function useSessionTimer() {
+  const [elapsed, setElapsed] = useState(0);
+  const [running, setRunning] = useState(false);
+  const intervalRef = useRef(null);
+  useEffect(() => {
+    if (running) { intervalRef.current = setInterval(() => setElapsed(e => e + 1), 1000); }
+    else { clearInterval(intervalRef.current); }
+    return () => clearInterval(intervalRef.current);
+  }, [running]);
+  const toggle = () => setRunning(r => !r);
+  const reset = () => { setRunning(false); setElapsed(0); };
+  const fmt = (s) => { const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); const sec = s % 60; return (h > 0 ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0"); };
+  return { elapsed, running, toggle, reset, display: fmt(elapsed) };
+}
+
+/* ============================================================
+   Per-game data (v3: added combatRound/combatTurn defaults + cond on combat)
+   ============================================================ */
+function demoData() {
+  return {
+    campaign: { name: "The Sunken Crown", blurb: "A drowned kingdom stirs beneath the Tideglass coast. The tide turns against the party.", session: 14, lastPlayed: "3 days ago", tone: "Dark fantasy", region: "Tideglass Coast",
+      party: [
+        { id: "thora", name: "Thora", cls: "Paladin", lvl: 6, hp: 42, max: 52, ac: 18, init: 14, cond: ["Blessed"] },
+        { id: "vex", name: "Vex", cls: "Rogue", lvl: 6, hp: 31, max: 38, ac: 15, init: 19, cond: [] },
+        { id: "mim", name: "Mim", cls: "Wizard", lvl: 6, hp: 22, max: 30, ac: 12, init: 8, cond: ["Concentrating"] },
+        { id: "bron", name: "Bron", cls: "Cleric", lvl: 5, hp: 0, max: 40, ac: 16, init: 11, cond: ["Unconscious"] },
+      ],
+    },
+    codex: {
+      chapters: [
+        { id: "c4", title: "The Drowned Vault", sub: "Chapter IV · active", tags: ["boss","aquatic","trap-heavy"], cur: true, synopsis: "The party descends into the vault beneath the Tideglass bell. Sister Marrow waits at the lock — but the lock, they will learn, is a person.", npcs: ["Sister Marrow","Eel-tongue Jek"], encounters: ["Brine Wights ×4","The Tide-lock"], loot: "Coral Key · Tideglass ×12" },
+        { id: "c3", title: "Tideglass", sub: "Chapter III · done", tags: ["social","intrigue"] },
+        { id: "c2", title: "Marlow's Curse", sub: "Chapter II · done", tags: ["mystery"] },
+        { id: "c1", title: "Sea of Salt", sub: "Chapter I · done", tags: ["intro"] },
+      ],
+      npcs: [
+        { id: "marrow", title: "Sister Marrow", sub: "Cult of Tides · hostile", tags: ["zealot","ch.3+"], synopsis: "Once a midwife of the coast, Marrow gave her child to the vault during the long drought — a bargain she has spent twenty years trying to undo." },
+        { id: "jek", title: "Eel-tongue Jek", sub: "Merchant · neutral", tags: ["broker"] },
+        { id: "ven", title: "Captain Ven", sub: "The Wreckers · rival", tags: ["rival"] },
+        { id: "aldric", title: "Aldric the Pale", sub: "Tavernkeep · ally", tags: ["ally"] },
+      ],
+      locations: [
+        { id: "vault", title: "The Drowned Vault", sub: "Dungeon · 3 levels", tags: ["aquatic"] },
+        { id: "tideglass", title: "Tideglass Town", sub: "Settlement", tags: ["hub"] },
+        { id: "bell", title: "The Bell of Salt", sub: "Landmark", tags: ["lore"] },
+      ],
+      quests: [
+        { id: "key", title: "The Second Key", sub: "Main · active", tags: ["main"] },
+        { id: "daughter", title: "Marlow's Daughter", sub: "Side · active", tags: ["side"] },
+        { id: "ledger", title: "The Black Ledger", sub: "Side · cold", tags: ["side"] },
+      ],
+      factions: [
+        { id: "tides", title: "Cult of Tides", sub: "Hostile · rising", tags: ["enemy"] },
+        { id: "wreckers", title: "The Wreckers", sub: "Neutral", tags: ["pirate"] },
+        { id: "priests", title: "Salt-priests", sub: "Unknown", tags: ["mystery"] },
+      ],
+    },
+    bestiary: [
+      { id: "brine", name: "Brine Wight", cr: 3, type: "undead", hp: 67, ac: 12, traits: ["Life Drain","Amphibious"], xp: 700 },
+      { id: "hag", name: "Tidecaller Hag", cr: 5, type: "fey", hp: 82, ac: 15, traits: ["Hex","Mist Form"], xp: 1800 },
+      { id: "drowned", name: "Drowned One", cr: 1, type: "undead", hp: 22, ac: 11, traits: ["Grasp"], xp: 200 },
+      { id: "shark", name: "Reefborn Shark", cr: 2, type: "beast", hp: 45, ac: 12, traits: ["Blood Frenzy"], xp: 450 },
+      { id: "wraith", name: "Salt Wraith", cr: 4, type: "undead", hp: 67, ac: 13, traits: ["Incorporeal"], xp: 1100 },
+      { id: "golem", name: "Coral Golem", cr: 6, type: "construct", hp: 114, ac: 17, traits: ["Slam","Reef Armor"], xp: 2300 },
+    ],
+    suggestions: [
+      { id: 1, tag: "random encounter", title: "A child's voice from a coral throat", body: "The party hears it before they see it — a hum, then words in a tongue that died with the first king.", why: "Ties the dungeon's ambience to Marrow's grief without a fight.", chips: ["haunting","no combat","foreshadow"] },
+      { id: 2, tag: "moral dilemma", title: "The lock is a person", body: "To open the vault, the coral key must be turned in Marrow's chest. She offers herself willingly.", why: "Forces a party-defining choice. Pays off the Second Key quest.", chips: ["climax","branching","party-defining"] },
+      { id: 3, tag: "side quest", title: "The salt-priest's blind son", body: "He cannot see the vault, but he sings its true layout — a verse for every trap.", why: "A recurring NPC and a built-in puzzle key.", chips: ["3-session arc","recurring NPC"] },
+      { id: 4, tag: "tavern rumor", title: "The tide pays its debts in letters", body: "Aldric mentions the salt-priests buy old correspondence by weight.", why: "Seeds a low-stakes mystery. Connects to the Black Ledger.", chips: ["lore","low-stakes","hook"] },
+    ],
+    favoriteRolls: [
+      { id: "stealth", label: "Stealth", expr: "1d20+8" },
+      { id: "sword", label: "Longsword", expr: "1d20+7" },
+      { id: "fire", label: "Fireball", expr: "8d6" },
+      { id: "perc", label: "Perception", expr: "1d20+5" },
+    ],
+    notes: [
+      { id: "n1", title: "S14 · Tideglass", date: "3 days ago", cat: "session", color: "var(--accent)", body: "<p>The party reached the bell at low tide. <strong>Marrow was waiting</strong> — calm, almost relieved.</p>" },
+      { id: "n2", title: "Marrow's motive?", date: "5 days ago", cat: "plot", color: "var(--gold)", body: "" },
+      { id: "n3", title: "Vault map sketch", date: "5 days ago", cat: "location", color: "var(--jade)", body: "" },
+      { id: "n4", title: "House: nat-1 fumbles", date: "2 weeks ago", cat: "rules", color: "var(--accent-2)", body: "" },
+    ],
+    dials: { Darkness: 4, Magic: 2, Horror: 3, Whimsy: 1 },
+    kept: ["A child's voice from a coral throat"],
+    diceHistory: [
+      { expr: "2d20kh1+5", detail: "[18,11] keep [18] +5 = 23", who: "Thora", t: "14:02", isCrit: false, isNat1: false },
+    ],
+    combat: [
+      { id: "w1", name: "Brine Wight 1", kind: "enemy", init: 22, hp: 67, max: 67, cond: [] },
+      { id: "vex", name: "Vex", kind: "ally", init: 19, hp: 31, max: 38, cond: [] },
+      { id: "thora", name: "Thora", kind: "ally", init: 14, hp: 42, max: 52, cond: ["Blessed"] },
+      { id: "wraith", name: "Salt Wraith", kind: "boss", init: 5, hp: 67, max: 67, cond: [] },
+    ],
+    combatRound: 1, combatTurn: 0,
+  };
+}
+function blankData() {
+  return { campaign: { name: "", blurb: "", session: 1, lastPlayed: "—", tone: "", region: "", party: [] }, codex: { chapters: [], npcs: [], locations: [], quests: [], factions: [] }, bestiary: [], suggestions: [], favoriteRolls: [], notes: [], dials: { Darkness: 0, Magic: 0, Horror: 0, Whimsy: 0 }, kept: [], diceHistory: [], combat: [], combatRound: 1, combatTurn: 0 };
+}
+
+/* ============================================================
+   Game store (v3: versioned, backward-compat, export/import)
+   ============================================================ */
+const STORE_VERSION = 3;
+const GAMES_KEY = "dmc.games.v3";
+const TWEAKS_KEY = "dmc.tweaks.v1";
+function uid() { return "g" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+function migrateData(d) {
+  if (!d) return blankData();
+  if (!d.combatRound) d.combatRound = 1;
+  if (d.combatTurn == null) d.combatTurn = 0;
+  if (d.combat) d.combat = d.combat.map(c => ({ hp: 0, max: 0, cond: [], ...c }));
+  if (!d.favoriteRolls) d.favoriteRolls = [];
+  if (!d.codex) d.codex = { chapters: [], npcs: [], locations: [], quests: [], factions: [] };
+  if (!d.notes) d.notes = [];
+  if (!d.diceHistory) d.diceHistory = [];
+  if (!d.kept) d.kept = [];
+  if (!d.dials) d.dials = { Darkness: 0, Magic: 0, Horror: 0, Whimsy: 0 };
+  return d;
+}
+function loadGames() {
+  const keys = ["dmc.games.v3", "dmc.games.v2", "dmc.games.v1"];
+  for (const k of keys) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && Array.isArray(s.games) && s.games.length && s.currentId) {
+          s.games = s.games.map(g => ({ ...g, data: migrateData(g.data) }));
+          s.version = STORE_VERSION;
+          return s;
+        }
+      }
+    } catch (e) { console.warn("Failed to parse", k, e); }
+  }
+  const demo = { id: uid(), name: "The Sunken Crown", rev: 0, data: demoData() };
+  return { games: [demo], currentId: demo.id, seq: 1, version: STORE_VERSION };
+}
+
+const GameContext = createContext(null);
+const useGame = () => useContext(GameContext);
+
+function GameProvider({ children }) {
+  const [state, setState] = useState(loadGames);
+  useEffect(() => { try { localStorage.setItem(GAMES_KEY, JSON.stringify(state)); } catch (e) { console.warn("Save failed", e); } }, [state]);
+  const current = state.games.find((g) => g.id === state.currentId) || state.games[0];
+  if (!current) { const demo = { id: uid(), name: "Recovery Game", rev: 0, data: blankData() }; setState({ games: [demo], currentId: demo.id, seq: 1, version: STORE_VERSION }); return null; }
+  const api = {
+    games: state.games, currentId: current.id, current, data: current.data,
+    update(mutator) { setState((s) => ({ ...s, games: s.games.map((g) => g.id === s.currentId ? { ...g, data: mutator(g.data) } : g) })); },
+    newGame() { setState((s) => { const n = (s.seq || s.games.length) + 1; const g = { id: uid(), name: "New Game " + n, rev: 0, data: blankData() }; return { ...s, games: [...s.games, g], currentId: g.id, seq: n }; }); },
+    clearCurrent() { setState((s) => ({ ...s, games: s.games.map((g) => g.id === s.currentId ? { ...g, data: blankData(), rev: (g.rev || 0) + 1 } : g) })); },
+    switchGame(id) { setState((s) => ({ ...s, currentId: id })); },
+    renameCurrent(name) { setState((s) => ({ ...s, games: s.games.map((g) => g.id === s.currentId ? { ...g, name } : g) })); },
+    deleteGame(id) { setState((s) => { if (s.games.length <= 1) return s; const games = s.games.filter((g) => g.id !== id); return { ...s, games, currentId: s.currentId === id ? games[0].id : s.currentId }; }); },
+    exportGame() {
+      try {
+        const json = JSON.stringify({ exportVersion: STORE_VERSION, game: current }, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = (current.name || "game") + ".json"; a.click(); URL.revokeObjectURL(url);
+      } catch (e) { console.error("Export failed", e); }
+    },
+    importGame(jsonStr) {
+      try {
+        const obj = JSON.parse(jsonStr);
+        const game = obj.game || obj;
+        if (!game.data) return false;
+        game.data = migrateData(game.data);
+        game.id = uid();
+        game.name = (game.name || "Imported") + " (imported)";
+        setState((s) => ({ ...s, games: [...s.games, game], currentId: game.id }));
+        return true;
+      } catch (e) { console.error("Import failed", e); return false; }
+    },
+  };
+  return <GameContext.Provider value={api}>{children}</GameContext.Provider>;
+}
+
+/* ============================================================
+   Tweaks (unchanged)
+   ============================================================ */
+function useTweaks(defaults) {
+  const [t, setT] = useState(() => { try { const raw = localStorage.getItem(TWEAKS_KEY); if (raw) return { ...defaults, ...JSON.parse(raw) }; } catch (e) {} return defaults; });
+  useEffect(() => { try { localStorage.setItem(TWEAKS_KEY, JSON.stringify(t)); } catch (e) {} }, [t]);
+  return [t, (k, v) => setT((prev) => ({ ...prev, [k]: v }))];
+}
+function TweaksPanel({ children }) {
+  const [open, setOpen] = useState(false);
+  return (<div style={{ position: "fixed", right: 16, bottom: 16, zIndex: 200, fontFamily: "Spectral, serif" }}>
+    {open && (<div style={{ width: 280, background: "#1b1411", color: "#f1e4d2", border: "1px solid #3d2c20", borderRadius: 14, boxShadow: "0 18px 50px rgba(0,0,0,0.6)", padding: 16, marginBottom: 10, animation: "modalIn 200ms ease" }}>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: 8 }}><span style={{ fontFamily: "Cinzel, serif", fontSize: 14, letterSpacing: "0.04em" }}>Tweaks</span><div style={{ flex: 1 }} /><button onClick={() => setOpen(false)} style={{ background: "none", border: "none", color: "#b59c83", cursor: "pointer", fontSize: 18, lineHeight: 1 }}>×</button></div>{children}</div>)}
+    <button onClick={() => setOpen(o => !o)} title="Tweaks" style={{ background: "#241a15", color: "#e8742c", border: "1px solid #3d2c20", borderRadius: 12, padding: "9px 14px", cursor: "pointer", fontFamily: "JetBrains Mono, monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", boxShadow: "0 8px 22px rgba(0,0,0,0.4)" }}>⚙ Tweaks</button>
+  </div>);
+}
+function TweakSection({ label }) { return <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "#7a6450", margin: "12px 0 6px" }}>{label}</div>; }
+function TweakSelect({ label, value, options, onChange }) { return (<label style={{ display: "block", marginBottom: 8 }}><div style={{ fontSize: 12, color: "#b59c83", marginBottom: 4 }}>{label}</div><select value={value} onChange={(e) => onChange(e.target.value)} style={{ width: "100%", background: "#241a15", color: "#f1e4d2", border: "1px solid #3d2c20", borderRadius: 8, padding: "7px 8px", fontFamily: "Spectral, serif", fontSize: 13 }}>{options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>); }
+function TweakRadio({ label, value, options, onChange }) { return (<div style={{ marginBottom: 8 }}><div style={{ fontSize: 12, color: "#b59c83", marginBottom: 4 }}>{label}</div><div style={{ display: "flex", gap: 4 }}>{options.map((o) => (<button key={o} onClick={() => onChange(o)} style={{ flex: 1, background: value === o ? "#e8742c" : "#241a15", color: value === o ? "#fff" : "#b59c83", border: "1px solid #3d2c20", borderRadius: 8, padding: "6px 4px", cursor: "pointer", fontFamily: "JetBrains Mono, monospace", fontSize: 10.5, textTransform: "capitalize" }}>{o}</button>))}</div></div>); }
+function TweakToggle({ label, value, onChange }) { return (<div style={{ display: "flex", alignItems: "center", marginBottom: 8 }}><span style={{ fontSize: 13, color: "#f1e4d2", flex: 1 }}>{label}</span><button onClick={() => onChange(!value)} style={{ width: 42, height: 24, borderRadius: 999, border: "1px solid #3d2c20", cursor: "pointer", position: "relative", background: value ? "#e8742c" : "#241a15", transition: "background 160ms ease" }}><span style={{ position: "absolute", top: 2, left: value ? 20 : 2, width: 18, height: 18, borderRadius: "50%", background: "#fff", transition: "left 160ms ease" }} /></button></div>); }
+
+/* ============================================================
+   Kit — Icons (v3: added download, upload, clock, wand icons)
+   ============================================================ */
+function Icon({ name, size = 20, stroke = 1.6, style }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: stroke, strokeLinecap: "round", strokeLinejoin: "round" };
+  const paths = {
+    home: <><path {...p} d="M3 10.5 12 3l9 7.5" /><path {...p} d="M5 9.5V20h14V9.5" /></>,
+    book: <><path {...p} d="M4 4h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4z" /><path {...p} d="M20 4h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" /></>,
+    swords: <><path {...p} d="M14 6l4-2 1 1-2 4M3 19l6-6M9 13l2 2M17 17l4 4M14 18l-1 1-7-7 1-1z" /><path {...p} d="M21 4l-2 1-3 7" /></>,
+    pen: <><path {...p} d="M4 20l4-1L19 8a2 2 0 0 0-3-3L5 16z" /><path {...p} d="M14 7l3 3" /></>,
+    spark: <><path {...p} d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18" /><circle {...p} cx="12" cy="12" r="2.4" /></>,
+    dice: <><rect {...p} x="4" y="4" width="16" height="16" rx="4" /><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none" /><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" /></>,
+    search: <><circle {...p} cx="11" cy="11" r="7" /><path {...p} d="M20 20l-3.5-3.5" /></>,
+    gear: <><circle {...p} cx="12" cy="12" r="3.2" /><path {...p} d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></>,
+    plus: <><path {...p} d="M12 5v14M5 12h14" /></>,
+    chevron: <><path {...p} d="M9 6l6 6-6 6" /></>,
+    chevronDown: <><path {...p} d="M6 9l6 6 6-6" /></>,
+    heart: <><path {...p} d="M12 20s-7-4.6-9.2-9C1 7.5 3 4.5 6.2 4.5c1.9 0 3.1 1 3.8 2 .7-1 1.9-2 3.8-2 3.2 0 5.2 3 4.4 6.5C19 15.4 12 20 12 20z" /></>,
+    shield: <><path {...p} d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z" /></>,
+    bolt: <><path {...p} d="M13 3 5 13h5l-1 8 8-10h-5z" /></>,
+    skull: <><path {...p} d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14z" /><circle cx="9" cy="11" r="1.4" fill="currentColor" stroke="none" /><circle cx="15" cy="11" r="1.4" fill="currentColor" stroke="none" /></>,
+    eye: <><path {...p} d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle {...p} cx="12" cy="12" r="2.6" /></>,
+    map: <><path {...p} d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" /><path {...p} d="M9 4v14M15 6v14" /></>,
+    flag: <><path {...p} d="M5 21V4M5 5h11l-2 3 2 3H5" /></>,
+    coin: <><circle {...p} cx="12" cy="12" r="8" /><path {...p} d="M12 8v8M9.5 10h3.5a1.5 1.5 0 0 1 0 3H9.5h3.5a1.5 1.5 0 0 1 0 3H9.5" /></>,
+    scroll: <><path {...p} d="M6 4h11a2 2 0 0 1 2 2v12M6 4a2 2 0 0 0-2 2v1h4M6 4a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 1-2-2" /></>,
+    sound: <><path {...p} d="M4 9v6h4l5 4V5L8 9z" /><path {...p} d="M16 9a3 3 0 0 1 0 6M18.5 7a6 6 0 0 1 0 10" /></>,
+    soundOff: <><path {...p} d="M4 9v6h4l5 4V5L8 9z" /><path {...p} d="M16 10l4 4M20 10l-4 4" /></>,
+    undo: <><path {...p} d="M9 7 4 12l5 5" /><path {...p} d="M4 12h11a5 5 0 0 1 0 10h-3" /></>,
+    redo: <><path {...p} d="M15 7l5 5-5 5" /><path {...p} d="M20 12H9a5 5 0 0 0 0 10h3" /></>,
+    trash: <><path {...p} d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" /></>,
+    check: <><path {...p} d="M5 12l4 4 10-11" /></>,
+    x: <><path {...p} d="M6 6l12 12M18 6 6 18" /></>,
+    link: <><path {...p} d="M9 15l6-6M10 7l1-1a4 4 0 0 1 6 6l-1 1M14 17l-1 1a4 4 0 0 1-6-6l1-1" /></>,
+    type: <><path {...p} d="M5 6h14M12 6v13M9 19h6" /></>,
+    layers: <><path {...p} d="M12 3 3 8l9 5 9-5z" /><path {...p} d="M3 13l9 5 9-5M3 18l9 5 9-5" /></>,
+    refresh: <><path {...p} d="M20 8a8 8 0 1 0 1 6" /><path {...p} d="M21 4v5h-5" /></>,
+    file: <><path {...p} d="M6 3h8l4 4v14H6z" /><path {...p} d="M14 3v4h4" /></>,
+    user: <><circle {...p} cx="12" cy="8" r="4" /><path {...p} d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></>,
+    copy: <><rect {...p} x="8" y="8" width="12" height="14" rx="2" /><path {...p} d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" /></>,
+    download: <><path {...p} d="M12 4v12M8 12l4 4 4-4" /><path {...p} d="M4 18h16" /></>,
+    upload: <><path {...p} d="M12 16V4M8 8l4-4 4 4" /><path {...p} d="M4 18h16" /></>,
+    clock: <><circle {...p} cx="12" cy="12" r="9" /><path {...p} d="M12 6v6l4 2" /></>,
+    wand: <><path {...p} d="M15 4l5 5M6 18l10-10" /><path {...p} d="M2 22l3-3M18 2l4 4" /></>,
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" style={{ display: "block", ...style }}>{paths[name] || null}</svg>;
+}
+
+const DIE_GEO = { d4: "12,2 22,20 2,20", d6: "3,3 21,3 21,21 3,21", d8: "12,2 22,12 12,22 2,12", d10: "12,2 21,9 18,21 6,21 3,9", d12: "12,2 19,5 22,12 19,19 12,22 5,19 2,12 5,5", d20: "12,1 21,6 21,16 12,23 3,16 3,6", d100: "12,1 21,6 21,16 12,23 3,16 3,6" };
+function DieShape({ d = "d20", size = 44, active, value, style }) { return (<div style={{ width: size, height: size, position: "relative", ...style }}><svg width={size} height={size} viewBox="0 0 24 24" style={{ display: "block" }}><polygon points={DIE_GEO[d] || DIE_GEO.d20} fill={active ? "var(--accent-soft)" : "transparent"} stroke={active ? "var(--accent)" : "var(--text-dim)"} strokeWidth="1.3" strokeLinejoin="round" /></svg><span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontFamily: "JetBrains Mono, monospace", fontSize: size * 0.26, color: active ? "var(--accent)" : "var(--text-dim)", paddingTop: d === "d4" ? size * 0.12 : 0 }}>{value != null ? value : d}</span></div>); }
+function Stepper({ value, onChange, min = 0, max = 999, suffix }) { const set = (v) => onChange(Math.max(min, Math.min(max, v))); return (<span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}><button className="btn btn-ghost btn-icon" style={{ width: 26, height: 26, padding: 0, borderRadius: 7 }} onClick={() => set(value - 1)}><Icon name="x" size={12} /></button><input className="stepper-val" type="number" value={value} onChange={(e) => set(parseInt(e.target.value || "0", 10))} />{suffix && <span className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>{suffix}</span>}<button className="btn btn-ghost btn-icon" style={{ width: 26, height: 26, padding: 0, borderRadius: 7 }} onClick={() => set(value + 1)}><Icon name="plus" size={12} /></button></span>); }
+function HPBar({ hp, max, w = 110 }) { const r = max > 0 ? Math.max(0, Math.min(1, hp / max)) : 0; const col = hp <= 0 ? "var(--text-faint)" : r < 0.3 ? "var(--danger)" : r < 0.6 ? "var(--gold)" : "var(--jade)"; return <div style={{ width: w }}><div className="meter" style={{ height: 7 }}><i style={{ width: `${r * 100}%`, background: col }} /></div></div>; }
+function Token({ label, kind = "ally", size = 34, dead }) { const color = dead ? "var(--text-faint)" : kind === "enemy" ? "var(--accent-2)" : kind === "boss" ? "var(--gold)" : "var(--accent)"; return (<span style={{ width: size, height: size, borderRadius: "50%", border: `1.6px solid ${color}`, color, display: "grid", placeItems: "center", fontFamily: "Cinzel, serif", fontSize: size * 0.42, fontWeight: 600, background: "var(--bg-1)", flexShrink: 0, opacity: dead ? 0.5 : 1 }}>{label || "?"}</span>); }
+function EmptyState({ icon = "spark", title, hint }) { return (<div className="panel" style={{ padding: 28, display: "grid", placeItems: "center", borderStyle: "dashed", textAlign: "center" }}><Icon name={icon} size={30} style={{ color: "var(--text-faint)", margin: "0 auto" }} /><div style={{ fontFamily: "Cinzel, serif", fontSize: 16, marginTop: 10 }}>{title}</div>{hint && <div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 4, maxWidth: 360 }}>{hint}</div>}</div>); }
+function FormField({ label, children }) { return (<div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 4, display: "block" }}>{label}</label>{children}</div>); }
+const inputStyle = { width: "100%", background: "var(--bg-1)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 8, padding: "8px 10px", fontFamily: "Spectral, serif", fontSize: 14, outline: "none" };
+const selectStyle = { ...inputStyle, cursor: "pointer" };
+
+/* ============================================================
+   Modals (v3: added CodexEntryModal)
+   ============================================================ */
+function ConfirmModal({ open, heading, body, confirmLabel, cancelLabel, onConfirm, onCancel, danger = true }) {
+  if (!open) return null;
+  return (<div onClick={onCancel} style={{ position: "absolute", inset: 0, zIndex: 120, background: "rgba(0,0,0,0.62)", display: "grid", placeItems: "center", padding: 20 }}>
+    <div onClick={(e) => e.stopPropagation()} className="panel-raised" style={{ maxWidth: 460, width: "100%", padding: 28, borderColor: danger ? "var(--danger)" : "var(--accent)", boxShadow: `0 0 0 1px ${danger ? "var(--danger)" : "var(--accent)"}, var(--shadow)`, animation: "modalIn 220ms ease", textAlign: "center" }}>
+      <Icon name={danger ? "skull" : "spark"} size={40} style={{ color: danger ? "var(--danger)" : "var(--accent)", margin: "0 auto 8px" }} />
+      <h2 style={{ fontSize: 24, color: danger ? "var(--danger)" : "var(--accent)", letterSpacing: "0.04em" }}>{heading}</h2>
+      <p style={{ fontSize: 16, color: "var(--text)", lineHeight: 1.6, margin: "14px auto 22px", maxWidth: 360 }}>{body}</p>
+      <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
+        <button className="btn" onClick={onCancel} style={{ minWidth: 130, justifyContent: "center" }}>{cancelLabel}</button>
+        <button className={danger ? "btn btn-danger" : "btn btn-primary"} onClick={onConfirm} style={{ minWidth: 130, justifyContent: "center" }}><Icon name="trash" size={16} /> {confirmLabel}</button>
+      </div>
+    </div>
+  </div>);
+}
+
+function PlayerModal({ open, player, onSave, onClose }) {
+  const isEdit = !!player;
+  const [form, setForm] = useState({ name: "", cls: "Fighter", lvl: 1, max: 10, hp: 10, ac: 10, init: 0, cond: [] });
+  const [condInput, setCondInput] = useState("");
+  useEffect(() => { if (open) { if (player) setForm({ name: player.name, cls: player.cls, lvl: player.lvl, max: player.max, hp: player.hp, ac: player.ac, init: player.init, cond: [...(player.cond || [])] }); else setForm({ name: "", cls: "Fighter", lvl: 1, max: 10, hp: 10, ac: 10, init: 0, cond: [] }); setCondInput(""); } }, [open, player]);
+  if (!open) return null;
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const addCond = () => { if (condInput.trim()) { set("cond", [...form.cond, condInput.trim()]); setCondInput(""); } };
+  const rmCond = (i) => set("cond", form.cond.filter((_, j) => j !== i));
+  const submit = () => { if (!form.name.trim()) return; onSave({ id: player ? player.id : "p" + Date.now(), name: form.name.trim(), cls: form.cls, lvl: Math.max(1, form.lvl), max: Math.max(1, form.max), hp: Math.min(form.hp, form.max), ac: form.ac, init: form.init, cond: form.cond }); };
+  return (<div onClick={onClose} style={{ position: "absolute", inset: 0, zIndex: 120, background: "rgba(0,0,0,0.62)", display: "grid", placeItems: "center", padding: 20 }}>
+    <div onClick={(e) => e.stopPropagation()} className="panel-raised" style={{ maxWidth: 420, width: "100%", padding: 24, animation: "modalIn 220ms ease" }}>
+      <h2 style={{ fontSize: 20, marginBottom: 16 }}><Icon name="user" size={22} style={{ color: "var(--accent)", verticalAlign: "text-bottom", marginRight: 8, display: "inline" }} />{isEdit ? "Edit Player" : "Add Player"}</h2>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}><div style={{ flex: 1 }}><FormField label="Character Name"><input style={inputStyle} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Thora" autoFocus /></FormField></div><button className="btn btn-ghost" onClick={() => set("name", generateName())} title="Random name" style={{ alignSelf: "flex-end", marginBottom: 12 }}><Icon name="wand" size={16} /></button></div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <FormField label="Class"><select style={selectStyle} value={form.cls} onChange={(e) => set("cls", e.target.value)}>{DND_CLASSES.map((c) => <option key={c}>{c}</option>)}</select></FormField>
+        <FormField label="Level"><input style={inputStyle} type="number" min="1" max="20" value={form.lvl} onChange={(e) => set("lvl", parseInt(e.target.value) || 1)} /></FormField>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12 }}>
+        <FormField label="Max HP"><input style={inputStyle} type="number" min="1" value={form.max} onChange={(e) => set("max", parseInt(e.target.value) || 1)} /></FormField>
+        <FormField label="Current HP"><input style={inputStyle} type="number" min="0" value={form.hp} onChange={(e) => set("hp", parseInt(e.target.value) || 0)} /></FormField>
+        <FormField label="AC"><input style={inputStyle} type="number" min="0" value={form.ac} onChange={(e) => set("ac", parseInt(e.target.value) || 0)} /></FormField>
+        <FormField label="Initiative"><input style={inputStyle} type="number" min="0" value={form.init} onChange={(e) => set("init", parseInt(e.target.value) || 0)} /></FormField>
+      </div>
+      <FormField label="Conditions">
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>{form.cond.map((c, i) => (<span key={i} className="tag tag-accent" style={{ cursor: "pointer" }} onClick={() => rmCond(i)}>{c} ×</span>))}</div>
+        <div style={{ display: "flex", gap: 6 }}><select style={{ ...selectStyle, flex: 1 }} value={condInput} onChange={(e) => setCondInput(e.target.value)}><option value="">add condition…</option>{COMMON_CONDITIONS.filter(c => !form.cond.includes(c)).map(c => <option key={c}>{c}</option>)}</select><button className="btn" onClick={addCond} disabled={!condInput}><Icon name="plus" size={14} /></button></div>
+      </FormField>
+      <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", marginTop: 16 }}><button className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" onClick={submit} disabled={!form.name.trim()}><Icon name="check" size={16} /> {isEdit ? "Save" : "Add"}</button></div>
+    </div>
+  </div>);
+}
+
+function AddCombatantModal({ open, onSave, onClose }) {
+  const [form, setForm] = useState({ name: "", kind: "enemy", init: 10, hp: 20, max: 20 });
+  useEffect(() => { if (open) setForm({ name: "", kind: "enemy", init: 10, hp: 20, max: 20 }); }, [open]);
+  if (!open) return null;
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const submit = () => { if (!form.name.trim()) return; onSave({ id: "c" + Date.now(), name: form.name.trim(), kind: form.kind, init: form.init, hp: form.hp, max: form.max, cond: [] }); };
+  return (<div onClick={onClose} style={{ position: "absolute", inset: 0, zIndex: 120, background: "rgba(0,0,0,0.62)", display: "grid", placeItems: "center", padding: 20 }}>
+    <div onClick={(e) => e.stopPropagation()} className="panel-raised" style={{ maxWidth: 380, width: "100%", padding: 24, animation: "modalIn 220ms ease" }}>
+      <h2 style={{ fontSize: 20, marginBottom: 16 }}><Icon name="swords" size={22} style={{ color: "var(--accent)", verticalAlign: "text-bottom", marginRight: 8, display: "inline" }} />Add Combatant</h2>
+      <div style={{ display: "flex", gap: 8, marginBottom: 0 }}><div style={{ flex: 1 }}><FormField label="Name"><input style={inputStyle} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Goblin 3" autoFocus /></FormField></div><button className="btn btn-ghost" onClick={() => set("name", generateName())} title="Random name" style={{ alignSelf: "flex-end", marginBottom: 12 }}><Icon name="wand" size={16} /></button></div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+        <FormField label="Type"><select style={selectStyle} value={form.kind} onChange={(e) => set("kind", e.target.value)}><option value="enemy">Enemy</option><option value="ally">Ally</option><option value="boss">Boss</option></select></FormField>
+        <FormField label="Initiative"><input style={inputStyle} type="number" min="0" value={form.init} onChange={(e) => set("init", parseInt(e.target.value) || 0)} /></FormField>
+        <FormField label="HP"><input style={inputStyle} type="number" min="1" value={form.max} onChange={(e) => { const v = parseInt(e.target.value) || 1; set("max", v); set("hp", v); }} /></FormField>
+      </div>
+      <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", marginTop: 16 }}><button className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" onClick={submit} disabled={!form.name.trim()}><Icon name="plus" size={16} /> Add</button></div>
+    </div>
+  </div>);
+}
+
+/* ---- Codex Entry Modal (v3 NEW — add/edit for any codex category) ---- */
+function CodexEntryModal({ open, entry, category, onSave, onClose }) {
+  const isEdit = !!entry;
+  const [form, setForm] = useState({ title: "", sub: "", tags: [], synopsis: "" });
+  const [tagInput, setTagInput] = useState("");
+  useEffect(() => {
+    if (open) {
+      if (entry) setForm({ title: entry.title || "", sub: entry.sub || "", tags: [...(entry.tags || [])], synopsis: entry.synopsis || "" });
+      else setForm({ title: "", sub: "", tags: [], synopsis: "" });
+      setTagInput("");
+    }
+  }, [open, entry]);
+  if (!open) return null;
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const addTag = () => { if (tagInput.trim() && !form.tags.includes(tagInput.trim())) { set("tags", [...form.tags, tagInput.trim()]); setTagInput(""); } };
+  const rmTag = (i) => set("tags", form.tags.filter((_, j) => j !== i));
+  const submit = () => { if (!form.title.trim()) return; onSave({ id: entry ? entry.id : "cx" + Date.now(), title: form.title.trim(), sub: form.sub.trim(), tags: form.tags, synopsis: form.synopsis.trim(), cur: entry ? entry.cur : false }); };
+  const catSingular = (category || "entry").replace(/s$/, "");
+  return (<div onClick={onClose} style={{ position: "absolute", inset: 0, zIndex: 120, background: "rgba(0,0,0,0.62)", display: "grid", placeItems: "center", padding: 20 }}>
+    <div onClick={(e) => e.stopPropagation()} className="panel-raised" style={{ maxWidth: 480, width: "100%", padding: 24, animation: "modalIn 220ms ease", maxHeight: "80vh", overflow: "auto" }}>
+      <h2 style={{ fontSize: 20, marginBottom: 16 }}><Icon name="book" size={22} style={{ color: "var(--accent)", verticalAlign: "text-bottom", marginRight: 8, display: "inline" }} />{isEdit ? "Edit" : "New"} {catSingular}</h2>
+      <div style={{ display: "flex", gap: 8 }}><div style={{ flex: 1 }}><FormField label="Title"><input style={inputStyle} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder={`e.g. The Lost Temple`} autoFocus /></FormField></div><button className="btn btn-ghost" onClick={() => set("title", generateName(true))} title="Random name" style={{ alignSelf: "flex-end", marginBottom: 12 }}><Icon name="wand" size={16} /></button></div>
+      <FormField label="Subtitle"><input style={inputStyle} value={form.sub} onChange={(e) => set("sub", e.target.value)} placeholder="e.g. Chapter III · active" /></FormField>
+      <FormField label="Tags">
+        <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 6 }}>{form.tags.map((t, i) => <span key={i} className="tag tag-gold" style={{ cursor: "pointer" }} onClick={() => rmTag(i)}>{t} ×</span>)}</div>
+        <div style={{ display: "flex", gap: 6 }}><input style={{ ...inputStyle, flex: 1 }} value={tagInput} onChange={(e) => setTagInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }} placeholder="type tag + enter" /><button className="btn" onClick={addTag} disabled={!tagInput.trim()}><Icon name="plus" size={14} /></button></div>
+      </FormField>
+      <FormField label="Synopsis"><textarea style={{ ...inputStyle, minHeight: 100, resize: "vertical" }} value={form.synopsis} onChange={(e) => set("synopsis", e.target.value)} placeholder="Write a description…" /></FormField>
+      <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", marginTop: 16 }}><button className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" onClick={submit} disabled={!form.title.trim()}><Icon name="check" size={16} /> {isEdit ? "Save" : "Create"}</button></div>
+    </div>
+  </div>);
+}
+
+/* ============================================================
+   HOME SCREEN (v3: session timer, export/import, random name)
+   ============================================================ */
+function HomeScreen({ go, openDice }) {
+  const g = useGame();
+  const c = g.data.campaign;
+  const party = c.party || [];
+  const codex = g.data.codex || {};
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [playerModal, setPlayerModal] = useState(null);
+  const [confirmDeletePlayer, setConfirmDeletePlayer] = useState(null);
+  const [importMsg, setImportMsg] = useState("");
+  const [editingName, setEditingName] = useState(false);
+  const timer = useSessionTimer();
+  const fileRef = useRef(null);
+  const hasCampaign = !!(c.name && c.name.trim());
+  const saveCampaignName = (val) => { const n = (val || "").trim() || "Untitled Campaign"; g.update(data => ({ ...data, campaign: { ...data.campaign, name: n } })); g.renameCurrent(n); setEditingName(false); };
+
+  const heal = (id, d) => g.update(data => ({ ...data, campaign: { ...data.campaign, party: data.campaign.party.map(p => p.id === id ? { ...p, hp: Math.max(0, Math.min(p.max, p.hp + d)) } : p) } }));
+  const savePlayer = (player) => { g.update(data => { const exists = data.campaign.party.find(p => p.id === player.id); return { ...data, campaign: { ...data.campaign, party: exists ? data.campaign.party.map(p => p.id === player.id ? player : p) : [...data.campaign.party, player] } }; }); setPlayerModal(null); };
+  const deletePlayer = (id) => { g.update(data => ({ ...data, campaign: { ...data.campaign, party: data.campaign.party.filter(p => p.id !== id) } })); setConfirmDeletePlayer(null); };
+  const handleImport = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { const ok = g.importGame(ev.target.result); setImportMsg(ok ? "Imported!" : "Invalid file"); setTimeout(() => setImportMsg(""), 2000); }; reader.readAsText(file); e.target.value = ""; };
+
+  const tiles = [["Quests", (codex.quests||[]).length, "scroll", "campaign"], ["NPCs", (codex.npcs||[]).length, "eye", "campaign"], ["Locations", (codex.locations||[]).length, "map", "campaign"], ["Encounters", (g.data.bestiary||[]).length, "swords", "encounter"]];
+
+  return (
+    <div className="scroll" style={{ height: "100%", minHeight: 0, padding: "26px 32px 120px" }}>
+      {/* game bar */}
+      <div className="panel" style={{ padding: "12px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <Icon name="layers" size={18} style={{ color: "var(--accent)" }} /><span className="kicker">Games</span>
+        <select className="game-select" value={g.currentId} onChange={(e) => g.switchGame(e.target.value)}>{g.games.map(gm => <option key={gm.id} value={gm.id}>{gm.name || "Untitled"}</option>)}</select>
+        <span className="mono" style={{ fontSize: 11, color: "var(--text-faint)" }}>{g.games.length} saved</span>
+        <div style={{ flex: 1 }} />
+        <button className="btn" onClick={g.newGame}><Icon name="plus" size={16} /> New</button>
+        <button className="btn btn-danger" onClick={() => setConfirmClear(true)}><Icon name="trash" size={16} /> Clear</button>
+        {g.games.length > 1 && <button className="btn btn-danger" onClick={() => setConfirmDelete(true)}><Icon name="x" size={16} /> Delete</button>}
+        <button className="btn" onClick={g.exportGame} title="Export game JSON"><Icon name="download" size={16} /></button>
+        <button className="btn" onClick={() => fileRef.current && fileRef.current.click()} title="Import game JSON"><Icon name="upload" size={16} /></button>
+        <input ref={fileRef} type="file" accept=".json" style={{ display: "none" }} onChange={handleImport} />
+        {importMsg && <span className="tag tag-jade">{importMsg}</span>}
+      </div>
+
+      {/* hero */}
+      <div className="panel" style={{ position: "relative", overflow: "hidden", padding: 0 }}>
+        <div className="ph" style={{ height: 210, borderRadius: 0, border: "none" }}><div style={{ position: "absolute", inset: 0, background: "var(--banner)" }} /><div style={{ position: "absolute", inset: 0, background: "linear-gradient(105deg, var(--bg-2) 12%, transparent 70%)" }} /></div>
+        <div style={{ position: "absolute", inset: 0, padding: "20px 30px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div className="kicker" style={{ color: "var(--gold)" }}>Session {c.session}</div>
+            {/* Session timer */}
+            <div className={`session-timer ${timer.running ? "running" : ""}`} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(0,0,0,0.3)", borderRadius: 8, padding: "4px 10px" }}>
+              <span className="timer-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: timer.running ? "var(--jade)" : "var(--text-faint)" }} />
+              <span className="mono" style={{ fontSize: 13, color: timer.running ? "var(--jade)" : "var(--text-dim)" }}>{timer.display}</span>
+              <button onClick={timer.toggle} style={{ background: "none", border: "none", color: timer.running ? "var(--jade)" : "var(--text-dim)", cursor: "pointer", fontSize: 12, fontFamily: "JetBrains Mono, monospace" }}>{timer.running ? "pause" : "start"}</button>
+              {timer.elapsed > 0 && <button onClick={timer.reset} style={{ background: "none", border: "none", color: "var(--text-faint)", cursor: "pointer", fontSize: 12 }}>reset</button>}
+            </div>
+          </div>
+          {editingName ? (
+            <input autoFocus defaultValue={c.name || ""} onBlur={e => saveCampaignName(e.target.value)} onKeyDown={e => { if (e.key === "Enter") saveCampaignName(e.target.value); if (e.key === "Escape") setEditingName(false); }} style={{ ...inputStyle, fontSize: 34, fontFamily: "Cinzel, serif", fontWeight: 600, background: "rgba(0,0,0,0.3)", borderColor: "var(--accent)", maxWidth: 500, marginTop: 4 }} />
+          ) : (
+            <h1 className="dmc-hero-title" style={{ fontSize: 34, marginTop: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }} onClick={() => setEditingName(true)} title="Click to rename campaign">{hasCampaign ? c.name : "Untitled Campaign"}<Icon name="pen" size={16} style={{ color: "var(--text-faint)", opacity: 0.5 }} /></h1>
+          )}
+          <p style={{ maxWidth: 460, color: "var(--text-dim)", marginTop: 4, fontSize: 14, lineHeight: 1.4 }}>{hasCampaign ? c.blurb : "A blank slate. Start building or switch to the sample game."}</p>
+          <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+            <button className="btn btn-primary" onClick={() => go("campaign")}><Icon name="bolt" size={16} /> {hasCampaign ? "Continue" : "Open campaign"}</button>
+            <button className="btn" onClick={openDice}><Icon name="dice" size={16} /> Roll dice</button>
+          </div>
+        </div>
+      </div>
+
+      {/* grid */}
+      <div className="dmc-grid-2" style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 16, marginTop: 16 }}>
+        <div className="panel" style={{ padding: 18 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span className="kicker">Party · live</span>
+            <button className="btn btn-primary" style={{ padding: "5px 12px", fontSize: 12 }} onClick={() => setPlayerModal("add")}><Icon name="plus" size={14} /> Add player</button>
+          </div>
+          <div style={{ marginTop: 10 }}>
+            {party.length === 0 && <div style={{ padding: "18px 0", color: "var(--text-dim)", fontSize: 14 }}>No players yet — tap Add player.</div>}
+            {party.map(c2 => (
+              <div key={c2.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line-soft)" }}>
+                <Token label={(c2.name||"?")[0]} kind="ally" dead={c2.hp <= 0} />
+                <div style={{ minWidth: 100, flexShrink: 0 }}><div style={{ fontSize: 15 }}>{c2.name}</div><div className="kicker">{c2.cls} · lv {c2.lvl} · AC {c2.ac}</div>
+                  {(c2.cond||[]).length > 0 && <div style={{ display: "flex", gap: 3, flexWrap: "wrap", marginTop: 3 }}>{c2.cond.map((cd, i) => <span key={i} className="tag" style={{ fontSize: 9, padding: "1px 5px" }}>{cd}</span>)}</div>}
+                </div>
+                <HPBar hp={c2.hp} max={c2.max} w={80} />
+                <span className="mono" style={{ fontSize: 11, width: 44, color: c2.hp <= 0 ? "var(--danger)" : "var(--text-dim)" }}>{c2.hp}/{c2.max}</span>
+                <div style={{ marginLeft: "auto", display: "flex", gap: 5 }}>
+                  <button className="btn btn-ghost" style={{ padding: "5px 10px", fontSize: 13 }} onClick={() => heal(c2.id, -5)}><Icon name="x" size={14} /> −5</button>
+                  <button className="btn btn-ghost" style={{ padding: "5px 10px", fontSize: 13 }} onClick={() => heal(c2.id, +5)}><Icon name="plus" size={14} /> +5</button>
+                  <button className="btn btn-ghost" style={{ padding: "5px 10px", fontSize: 13 }} onClick={() => setPlayerModal(c2)}><Icon name="pen" size={14} /> Edit</button>
+                  <button className="btn btn-ghost" style={{ padding: "5px 10px", fontSize: 13, color: "var(--danger)" }} onClick={() => setConfirmDeletePlayer(c2)}><Icon name="trash" size={14} /> Remove</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <button className="panel" onClick={() => go("campaign")} style={{ padding: 18, textAlign: "left", cursor: "pointer" }}>
+            <span className="kicker">Up next</span><h3 style={{ fontSize: 19, marginTop: 6 }}>{(codex.chapters||[])[0] ? codex.chapters[0].title : "No chapter yet"}</h3>
+            <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>{(codex.chapters||[])[0] ? ((codex.chapters[0].tags||[]).slice(0,3).map(tg => <span key={tg} className="tag tag-gold">{tg}</span>)) : <span className="tag">open Campaign tab</span>}</div>
+          </button>
+          <button className="panel" onClick={() => go("tools")} style={{ padding: 18, textAlign: "left", cursor: "pointer", borderColor: "var(--accent)", background: "var(--accent-soft)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}><Icon name="spark" size={22} style={{ color: "var(--accent)" }} /><div><span className="kicker" style={{ color: "var(--accent)" }}>DM Tools</span><h3 style={{ fontSize: 17, marginTop: 2 }}>{(g.data.suggestions||[]).length} ideas · 11 generators</h3></div></div>
+          </button>
+        </div>
+      </div>
+
+      <div className="dmc-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 16 }}>
+        {tiles.map(([l,n,ic,dest]) => (<button key={l} className="panel" onClick={() => go(dest)} style={{ padding: 18, textAlign: "left", cursor: "pointer", display: "flex", alignItems: "center", gap: 14 }}><Icon name={ic} size={26} style={{ color: "var(--accent)" }} /><div><div className="display" style={{ fontSize: 28 }}>{n}</div><div className="kicker">{l}</div></div></button>))}
+      </div>
+
+      <ConfirmModal open={confirmClear} heading="WARNING ADVENTURER!!!" body="This will clear all variables in current game, are you sure you want to turn back now?" confirmLabel="Yes, turn back" cancelLabel="No, press on" onCancel={() => setConfirmClear(false)} onConfirm={() => { g.clearCurrent(); setConfirmClear(false); }} />
+      <ConfirmModal open={confirmDelete} heading="Erase This Campaign?" body="Are you certain this campaign should be erased from the archives forever?" confirmLabel="Erase forever" cancelLabel="Keep it" onCancel={() => setConfirmDelete(false)} onConfirm={() => { g.deleteGame(g.currentId); setConfirmDelete(false); }} />
+      <ConfirmModal open={!!confirmDeletePlayer} heading="Remove Player?" body={confirmDeletePlayer ? `Remove ${confirmDeletePlayer.name} from the party?` : ""} confirmLabel="Remove" cancelLabel="Keep" onCancel={() => setConfirmDeletePlayer(null)} onConfirm={() => deletePlayer(confirmDeletePlayer.id)} />
+      <PlayerModal open={playerModal !== null} player={playerModal === "add" ? null : playerModal} onSave={savePlayer} onClose={() => setPlayerModal(null)} />
+    </div>
+  );
+}
+
+/* ============================================================
+   THEME SCREEN (unchanged)
+   ============================================================ */
+function ThemeScreen({ theme, setTheme }) {
+  return (<div className="scroll" style={{ height: "100%", minHeight: 0, padding: "26px 32px 120px" }}>
+    <div className="kicker">Settings</div><h1 style={{ fontSize: 30, marginTop: 4 }}>Atmosphere</h1>
+    <p style={{ color: "var(--text-dim)", maxWidth: 560, marginTop: 6 }}>Themes reshape the entire app — palette, glow, dice, ambient motes.</p>
+    <div className="rule-gold" style={{ margin: "22px 0 16px" }}>Preset worlds</div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
+      {THEMES.map(t => (<button key={t.key} onClick={() => setTheme(t.key)} style={{ cursor: "pointer", textAlign: "left", padding: 0, borderRadius: "var(--radius)", overflow: "hidden", border: theme === t.key ? "2px solid var(--accent)" : "1px solid var(--line)", boxShadow: theme === t.key ? "var(--glow)" : "none", background: "var(--bg-2)" }}>
+        <div style={{ height: 80, background: t.swatch[0], position: "relative", padding: 12 }}><div style={{ width: 28, height: 28, borderRadius: 7, border: `1.6px solid ${t.swatch[1]}`, color: t.swatch[1], display: "grid", placeItems: "center", fontFamily: "Cinzel, serif", fontSize: 13 }}>✦</div><div style={{ position: "absolute", left: 50, top: 14, right: 12 }}><div style={{ height: 6, width: "60%", borderRadius: 3, background: t.swatch[2], opacity: 0.9 }} /><div style={{ height: 4, width: "85%", borderRadius: 3, background: t.swatch[1], opacity: 0.4, marginTop: 6 }} /></div></div>
+        <div style={{ padding: "10px 12px", display: "flex", justifyContent: "space-between", alignItems: "center" }}><div><div style={{ fontFamily: "Cinzel, serif", fontSize: 14 }}>{t.name}</div><div className="kicker" style={{ marginTop: 2, fontSize: 9 }}>{t.desc}</div></div>{theme === t.key && <span className="tag tag-accent" style={{ fontSize: 10, padding: "2px 6px" }}><Icon name="check" size={10} /></span>}</div>
+      </button>))}
+    </div>
+    <div className="rule-gold" style={{ margin: "26px 0 16px" }}>Fine-tune</div>
+    <p style={{ color: "var(--text-dim)" }}>Density, ambient effects, animation intensity, and sound live in the <strong>Tweaks</strong> panel (bottom-right).</p>
+  </div>);
+}
+
+/* ============================================================
+   CAMPAIGN (v3: full CRUD + search + delete entries)
+   ============================================================ */
+function CodexEntryRow({ e, active, onClick }) {
+  return (<button onClick={onClick} style={{ width: "100%", textAlign: "left", cursor: "pointer", background: active ? "var(--accent-soft)" : "transparent", border: "1px solid", borderColor: active ? "var(--accent)" : "transparent", borderRadius: 10, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 3, position: "relative" }}>
+    {e.cur && <span style={{ position: "absolute", left: -1, top: 12, bottom: 12, width: 3, borderRadius: 3, background: "var(--accent)" }} />}
+    <span style={{ fontFamily: "Cinzel, serif", fontSize: 15, color: active ? "var(--accent)" : "var(--text)" }}>{e.title}</span>
+    <span className="kicker" style={{ letterSpacing: "0.12em" }}>{e.sub}</span>
+    {(e.tags||[]).length > 0 && <div style={{ display: "flex", gap: 3, flexWrap: "wrap", marginTop: 2 }}>{e.tags.slice(0,3).map(t => <span key={t} className="tag" style={{ fontSize: 9, padding: "1px 5px" }}>{t}</span>)}</div>}
+  </button>);
+}
+
+function CampaignScreen({ openDice }) {
+  const g = useGame();
+  const CODEX = g.data.codex || {};
+  const campaign = g.data.campaign || {};
+  const [cat, setCat] = useState("chapters");
+  const [selId, setSelId] = useState((CODEX.chapters||[])[0] ? CODEX.chapters[0].id : null);
+  const [searchQ, setSearchQ] = useState("");
+  const [entryModal, setEntryModal] = useState(null); // null | "add" | entry object
+  const [confirmDel, setConfirmDel] = useState(null);
+  const [editingName, setEditingName] = useState(false);
+
+  const allList = CODEX[cat] || [];
+  const list = searchQ ? allList.filter(e => (e.title||"").toLowerCase().includes(searchQ.toLowerCase()) || (e.tags||[]).some(t => t.toLowerCase().includes(searchQ.toLowerCase()))) : allList;
+  const sel = allList.find(x => x.id === selId) || allList[0] || null;
+  const hasCampaign = !!(campaign.name && campaign.name.trim());
+  const saveCampaignName = (val) => { const n = (val || "").trim() || "Untitled Campaign"; g.update(data => ({ ...data, campaign: { ...data.campaign, name: n } })); g.renameCurrent(n); setEditingName(false); };
+  const pickCat = (k) => { setCat(k); setSelId((CODEX[k]||[])[0] ? CODEX[k][0].id : null); setSearchQ(""); };
+
+  const saveEntry = (entry) => {
+    g.update(data => {
+      const codex = { ...data.codex };
+      const arr = [...(codex[cat] || [])];
+      const idx = arr.findIndex(e => e.id === entry.id);
+      if (idx >= 0) arr[idx] = { ...arr[idx], ...entry }; else arr.push(entry);
+      codex[cat] = arr;
+      return { ...data, codex };
+    });
+    setEntryModal(null);
+    setSelId(entry.id);
+  };
+  const deleteEntry = (id) => {
+    g.update(data => {
+      const codex = { ...data.codex };
+      codex[cat] = (codex[cat] || []).filter(e => e.id !== id);
+      return { ...data, codex };
+    });
+    setConfirmDel(null);
+    setSelId(null);
+  };
+
+  return (
+    <div style={{ display: "flex", height: "100%", minHeight: 0 }}>
+      <div className="dmc-sidebar" style={{ width: 320, flexShrink: 0, borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", minHeight: 0, background: "var(--bg-1)" }}>
+        <div style={{ padding: "16px 16px 10px" }}>
+          <div className="kicker">Codex</div>
+          {editingName ? (
+            <input autoFocus defaultValue={campaign.name || ""} onBlur={e => saveCampaignName(e.target.value)} onKeyDown={e => { if (e.key === "Enter") saveCampaignName(e.target.value); if (e.key === "Escape") setEditingName(false); }} style={{ ...inputStyle, fontSize: 22, fontFamily: "Cinzel, serif", fontWeight: 600, marginTop: 4 }} />
+          ) : (
+            <h2 style={{ fontSize: 22, marginTop: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }} onClick={() => setEditingName(true)} title="Click to rename campaign">{hasCampaign ? campaign.name : "Untitled Campaign"}<Icon name="pen" size={14} style={{ color: "var(--text-faint)", opacity: 0.5 }} /></h2>
+          )}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}><span className="tag tag-accent">Session {campaign.session || 1}</span>{campaign.tone ? <span className="tag">{campaign.tone}</span> : null}</div>
+          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, background: "var(--bg-2)", border: "1px solid var(--line)", borderRadius: 10, padding: "8px 12px" }}>
+            <Icon name="search" size={16} style={{ color: "var(--text-faint)" }} />
+            <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="Search codex…" style={{ flex: 1, background: "transparent", border: "none", color: "var(--text)", fontFamily: "Spectral, serif", fontSize: 13, outline: "none" }} />
+            {searchQ && <button onClick={() => setSearchQ("")} style={{ background: "none", border: "none", color: "var(--text-faint)", cursor: "pointer" }}><Icon name="x" size={14} /></button>}
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 4, padding: "0 12px 8px", flexWrap: "wrap" }}>
+          {CODEX_CATS.map(cc => (<button key={cc.key} onClick={() => pickCat(cc.key)} className="btn btn-ghost" style={{ padding: "7px 10px", fontSize: 12.5, borderRadius: 9, color: cat === cc.key ? "var(--accent)" : "var(--text-dim)", background: cat === cc.key ? "var(--accent-soft)" : "transparent", border: "1px solid", borderColor: cat === cc.key ? "var(--accent)" : "transparent" }}><Icon name={cc.icon} size={15} /> {cc.label}</button>))}
+        </div>
+        <div className="scroll" style={{ flex: 1, padding: "4px 12px 16px", display: "flex", flexDirection: "column", gap: 4, minHeight: 0 }}>
+          {list.length === 0 && <div style={{ padding: "14px 4px", color: "var(--text-dim)", fontSize: 13 }}>{searchQ ? "No matches." : `No ${cat} yet.`}</div>}
+          {list.map(e => <CodexEntryRow key={e.id} e={e} active={e.id === selId} onClick={() => setSelId(e.id)} />)}
+          <button className="btn btn-ghost" style={{ marginTop: 6, justifyContent: "center", color: "var(--text-faint)", border: "1px dashed var(--line)" }} onClick={() => setEntryModal("add")}><Icon name="plus" size={15} /> New {cat.replace(/s$/,"")}</button>
+        </div>
+      </div>
+      <div className="scroll" style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
+        {!sel ? (<div style={{ padding: "60px 36px" }}><EmptyState icon="book" title={`No ${cat.replace(/s$/,"")} selected`} hint={`Add entries with the + button.`} /></div>
+        ) : (
+          <div style={{ position: "relative" }}>
+            <div className="ph" style={{ height: 200, borderRadius: 0, borderLeft: "none", borderRight: "none", borderTop: "none" }}>
+              <div style={{ position: "absolute", inset: 0, background: "var(--banner)", opacity: 0.92 }} /><div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, var(--bg-1) 2%, transparent 60%)" }} />
+              <div style={{ position: "absolute", left: 36, bottom: 22, right: 36 }}>
+                <div className="kicker" style={{ color: "var(--gold)" }}>{sel.sub || ""}</div>
+                <h1 style={{ fontSize: 40, marginTop: 6, textShadow: "0 2px 18px rgba(0,0,0,0.5)" }}>{sel.title}</h1>
+                <div style={{ display: "flex", gap: 6, marginTop: 12, flexWrap: "wrap" }}>{(sel.tags||[]).map(t => <span key={t} className="tag tag-gold">{t}</span>)}</div>
+              </div>
+            </div>
+            <div style={{ padding: "26px 36px 120px", maxWidth: 940 }}>
+              <div style={{ display: "flex", gap: 10, marginBottom: 8 }}>
+                <button className="btn" onClick={() => setEntryModal(sel)}><Icon name="pen" size={16} /> Edit</button>
+                <button className="btn" onClick={openDice}><Icon name="dice" size={16} /> Roll</button>
+                <button className="btn" style={{ color: "var(--danger)", borderColor: "var(--danger)" }} onClick={() => setConfirmDel(sel)}><Icon name="trash" size={16} /> Delete</button>
+              </div>
+              {sel.synopsis ? (<><hr className="rule" /><p style={{ fontSize: 18, lineHeight: 1.7, color: "var(--text)", margin: "0 0 8px", maxWidth: 720 }}><span style={{ float: "left", fontFamily: "Cinzel, serif", fontSize: 56, lineHeight: 0.82, paddingRight: 12, paddingTop: 6, color: "var(--accent)" }}>{sel.synopsis[0]}</span>{sel.synopsis.slice(1)}</p></>) : (<><hr className="rule" /><div className="ph" style={{ height: 120, marginBottom: 14 }}><span className="ph-label">not yet written — tap edit</span></div></>)}
+            </div>
+          </div>
+        )}
+      </div>
+      <CodexEntryModal open={entryModal !== null} entry={entryModal === "add" ? null : entryModal} category={cat} onSave={saveEntry} onClose={() => setEntryModal(null)} />
+      <ConfirmModal open={!!confirmDel} heading="Delete Entry?" body={confirmDel ? `Remove "${confirmDel.title}" from ${cat}?` : ""} confirmLabel="Delete" cancelLabel="Keep" onCancel={() => setConfirmDel(null)} onConfirm={() => deleteEntry(confirmDel.id)} />
+    </div>
+  );
+}
+
+/* ============================================================
+   ENCOUNTERS (unchanged from v2)
+   ============================================================ */
+function encMultiplier(n) { if (n <= 1) return 1; if (n === 2) return 1.5; if (n <= 6) return 2; if (n <= 10) return 2.5; return 3; }
+function EncounterScreen({ openDice }) {
+  const g = useGame();
+  const BESTIARY = g.data.bestiary || [];
+  const party = (g.data.campaign || {}).party || [];
+  const [q, setQ] = useState("");
+  const [roster, setRoster] = useState(() => { const seed = []; if (BESTIARY[0]) seed.push({ key: "r1", mon: BESTIARY[0], count: 3 }); if (BESTIARY[4]) seed.push({ key: "r2", mon: BESTIARY[4], count: 1 }); return seed.map(r => ({ ...r, hps: Array(r.count).fill(r.mon.hp) })); });
+  const addMon = (mon) => setRoster(rs => { const ex = rs.find(r => r.mon.id === mon.id); if (ex) return rs.map(r => r.mon.id === mon.id ? { ...r, count: r.count + 1, hps: [...r.hps, mon.hp] } : r); return [...rs, { key: "r" + Date.now(), mon, count: 1, hps: [mon.hp] }]; });
+  const setCount = (key, n) => setRoster(rs => rs.map(r => { if (r.key !== key) return r; n = Math.max(0, n); const hps = r.hps.slice(0, n); while (hps.length < n) hps.push(r.mon.hp); return { ...r, count: n, hps }; }).filter(r => r.count > 0));
+  const setHp = (key, i, v) => setRoster(rs => rs.map(r => r.key === key ? { ...r, hps: r.hps.map((h, j) => j === i ? Math.max(0, Math.min(r.mon.hp, v)) : h) } : r));
+  const totalCount = roster.reduce((s, r) => s + r.count, 0); const rawXP = roster.reduce((s, r) => s + r.mon.xp * r.count, 0); const adjXP = Math.round(rawXP * encMultiplier(totalCount));
+  const tier = adjXP >= ENC_THRESHOLDS.deadly ? "deadly" : adjXP >= ENC_THRESHOLDS.hard ? "hard" : adjXP >= ENC_THRESHOLDS.medium ? "medium" : adjXP >= ENC_THRESHOLDS.easy ? "easy" : "trivial";
+  const barPct = Math.min(100, (adjXP / (ENC_THRESHOLDS.deadly * 1.15)) * 100);
+  const tierColor = { trivial: "var(--text-faint)", easy: "var(--jade)", medium: "var(--gold)", hard: "var(--accent)", deadly: "var(--accent-2)" }[tier];
+  const flist = BESTIARY.filter(m => !q || m.name.toLowerCase().includes(q.toLowerCase()) || m.type.includes(q.toLowerCase()));
+  return (
+    <div style={{ display: "flex", height: "100%", minHeight: 0 }}>
+      <div className="dmc-sidebar" style={{ width: 300, flexShrink: 0, borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", background: "var(--bg-1)", minHeight: 0 }}>
+        <div style={{ padding: "16px 16px 10px" }}><div className="kicker">Bestiary</div><h2 style={{ fontSize: 20, marginTop: 4 }}>Library</h2>
+          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, background: "var(--bg-2)", border: "1px solid var(--line)", borderRadius: 10, padding: "8px 12px" }}>
+            <Icon name="search" size={16} style={{ color: "var(--text-faint)" }} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="search…" style={{ flex: 1, background: "transparent", border: "none", color: "var(--text)", fontFamily: "Spectral, serif", fontSize: 13, outline: "none" }} />
+          </div>
+        </div>
+        <div className="scroll" style={{ flex: 1, padding: "4px 12px 16px", display: "flex", flexDirection: "column", gap: 8, minHeight: 0 }}>
+          {BESTIARY.length === 0 && <div style={{ padding: "14px 4px", color: "var(--text-dim)", fontSize: 13 }}>Bestiary empty.</div>}
+          {flist.map(m => (<button key={m.id} className="panel" onClick={() => addMon(m)} style={{ padding: 12, textAlign: "left", cursor: "pointer", background: "var(--bg-2)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><span style={{ fontFamily: "Cinzel, serif", fontSize: 14 }}>{m.name}</span><span className="tag" style={{ borderColor: "var(--accent)", color: "var(--accent)" }}>CR {m.cr}</span></div>
+            <div className="kicker" style={{ marginTop: 4 }}>{m.type} · {m.hp} HP · AC {m.ac}</div>
+            <div style={{ display: "flex", gap: 4, marginTop: 8, flexWrap: "wrap" }}>{m.traits.map(t => <span key={t} className="tag" style={{ fontSize: 10, padding: "2px 7px" }}>{t}</span>)}</div>
+          </button>))}
+        </div>
+      </div>
+      <div className="scroll" style={{ flex: 1, minWidth: 0, minHeight: 0, padding: "20px 28px 120px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}><div><div className="kicker">Building</div><h1 style={{ fontSize: 30, marginTop: 4 }}>Encounter builder</h1></div></div>
+        <div className="panel-raised" style={{ padding: 16, marginTop: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}><span className="kicker">Difficulty</span><span className="mono" style={{ fontSize: 13, color: "var(--text-dim)" }}>{adjXP.toLocaleString()} adj XP · {party.length ? `${party.length} players` : "no party"}</span></div>
+          <div style={{ position: "relative", height: 14, borderRadius: 999, background: "var(--bg-1)", border: "1px solid var(--line)", overflow: "hidden" }}><i style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${barPct}%`, background: `linear-gradient(90deg, var(--jade), ${tierColor})`, transition: "width 450ms" }} /></div>
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6 }}>{["easy","medium","hard","deadly"].map(l => <span key={l} className="mono" style={{ fontSize: 10, color: l === tier ? tierColor : "var(--text-faint)", fontWeight: l === tier ? 700 : 400 }}>{l.toUpperCase()}</span>)}</div>
+          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8 }}><span className="tag" style={{ borderColor: tierColor, color: tierColor }}>{tier.toUpperCase()}</span></div>
+        </div>
+        <div className="rule-gold" style={{ margin: "22px 0 14px" }}>Roster · {totalCount} foes</div>
+        {roster.length === 0 && BESTIARY.length === 0 ? <EmptyState icon="swords" title="No creatures" hint="Bestiary empty." /> : (
+          <div className="dmc-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+            {roster.map(r => (<div key={r.key} className="panel" style={{ padding: 14 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}><div><div style={{ fontFamily: "Cinzel, serif", fontSize: 16 }}>{r.mon.name}</div><div className="kicker" style={{ marginTop: 2 }}>CR {r.mon.cr} · {r.mon.hp} HP</div></div><Stepper value={r.count} onChange={n => setCount(r.key, n)} min={0} max={20} /></div>
+              <div className="kicker" style={{ marginTop: 10, marginBottom: 6 }}>Live HP</div>
+              {r.hps.map((h, i) => (<div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}><Token label={`${i+1}`} kind="enemy" size={24} dead={h <= 0} /><HPBar hp={h} max={r.mon.hp} w={80} /><span className="mono" style={{ fontSize: 11, color: "var(--text-faint)", width: 48 }}>{h}/{r.mon.hp}</span><Stepper value={h} onChange={v => setHp(r.key, i, v)} min={0} max={r.mon.hp} /></div>))}
+            </div>))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   NOTEPAD (v3: color/cat editing, search, autosave, delete, title edit)
+   ============================================================ */
+function DrawCanvas({ color, sizePx, tool, clearSig }) {
+  const ref = useRef(null); const drawing = useRef(false); const last = useRef(null);
+  useEffect(() => { const cv = ref.current; const resize = () => { const r = cv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1; const prev = cv.toDataURL(); cv.width = r.width * dpr; cv.height = r.height * dpr; const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr); const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }; resize(); const ro = new ResizeObserver(resize); ro.observe(cv); return () => ro.disconnect(); }, []);
+  useEffect(() => { if (clearSig === 0) return; ref.current.getContext("2d").clearRect(0, 0, ref.current.width, ref.current.height); }, [clearSig]);
+  const pos = (e) => { const r = ref.current.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const start = (e) => { drawing.current = true; last.current = pos(e); ref.current.setPointerCapture(e.pointerId); };
+  const move = (e) => { if (!drawing.current) return; const ctx = ref.current.getContext("2d"); const pnt = pos(e); ctx.globalCompositeOperation = tool === "erase" ? "destination-out" : "source-over"; ctx.strokeStyle = color; ctx.lineWidth = tool === "erase" ? sizePx * 4 : sizePx; ctx.globalAlpha = tool === "highlight" ? 0.25 : 1; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(last.current.x, last.current.y); ctx.lineTo(pnt.x, pnt.y); ctx.stroke(); last.current = pnt; };
+  return <canvas ref={ref} onPointerDown={start} onPointerMove={move} onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} style={{ width: "100%", height: "100%", display: "block", touchAction: "none", cursor: "crosshair" }} />;
+}
+function NotepadScreen() {
+  const g = useGame();
+  const notes = g.data.notes || [];
+  const [mode, setMode] = useState("type");
+  const [sel, setSel] = useState((notes[0]||{}).id || null);
+  const [color, setColor] = useState("var(--accent)");
+  const [size, setSize] = useState(3);
+  const [tool, setTool] = useState("pen");
+  const [clearSig, setClearSig] = useState(0);
+  const [searchQ, setSearchQ] = useState("");
+  const [editingTitle, setEditingTitle] = useState(false);
+  const bodyRef = useRef(null);
+  const autoSaveRef = useRef(null);
+  const lastNoteIdRef = useRef(null);
+  const note = notes.find(n => n.id === sel) || notes[0] || null;
+  const palette = ["var(--text)", "var(--accent)", "var(--gold)", "var(--jade)", "var(--accent-2)"];
+  const filtered = searchQ ? notes.filter(n => (n.title||"").toLowerCase().includes(searchQ.toLowerCase()) || (n.cat||"").toLowerCase().includes(searchQ.toLowerCase())) : notes;
+  const dateStr = () => new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+  // Set editor content only when switching notes (not on every render)
+  useEffect(() => {
+    if (note && bodyRef.current && lastNoteIdRef.current !== note.id) {
+      bodyRef.current.innerHTML = note.body || "<p style='color:var(--text-faint)'>Type here…</p>";
+      lastNoteIdRef.current = note.id;
+    }
+  }, [note && note.id]);
+
+  // Sync draw color when note color changes
+  useEffect(() => { if (note && note.color) setColor(note.color); }, [note && note.color]);
+
+  const addNote = () => { const id = "n" + Date.now(); g.update(data => ({ ...data, notes: [{ id, title: "Untitled note", date: dateStr(), cat: "note", color: "var(--accent)", body: "" }, ...data.notes] })); setSel(id); lastNoteIdRef.current = null; };
+  const deleteNote = (id) => { g.update(data => ({ ...data, notes: data.notes.filter(n => n.id !== id) })); if (sel === id) { setSel(notes.length > 1 ? (notes.find(n => n.id !== id)||{}).id || null : null); lastNoteIdRef.current = null; } };
+  const saveBody = () => { if (!note || !bodyRef.current) return; const html = bodyRef.current.innerHTML; g.update(data => ({ ...data, notes: data.notes.map(n => n.id === note.id ? { ...n, body: html, date: dateStr() } : n) })); };
+  const saveTitle = (t) => { if (!note) return; g.update(data => ({ ...data, notes: data.notes.map(n => n.id === note.id ? { ...n, title: t || "Untitled" } : n) })); setEditingTitle(false); };
+  const updateNoteMeta = (key, val) => { if (!note) return; g.update(data => ({ ...data, notes: data.notes.map(n => n.id === note.id ? { ...n, [key]: val } : n) })); };
+  const scheduleAutosave = () => { if (autoSaveRef.current) clearTimeout(autoSaveRef.current); autoSaveRef.current = setTimeout(() => saveBody(), 1500); };
+  const switchNote = (id) => { if (autoSaveRef.current) { clearTimeout(autoSaveRef.current); saveBody(); } setSel(id); lastNoteIdRef.current = null; };
+  return (
+    <div style={{ display: "flex", height: "100%", minHeight: 0 }}>
+      <div className="dmc-sidebar" style={{ width: 280, flexShrink: 0, borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", background: "var(--bg-1)", minHeight: 0 }}>
+        <div style={{ padding: "16px 16px 8px" }}>
+          <div className="kicker">Notepad</div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}><h2 style={{ fontSize: 20 }}>Notes</h2><button className="btn btn-primary" style={{ padding: "7px 12px" }} onClick={addNote}><Icon name="plus" size={15} /> New</button></div>
+          <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, background: "var(--bg-2)", border: "1px solid var(--line)", borderRadius: 10, padding: "8px 12px" }}>
+            <Icon name="search" size={16} style={{ color: "var(--text-faint)" }} /><input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="Search notes…" style={{ flex: 1, background: "transparent", border: "none", color: "var(--text)", fontFamily: "Spectral, serif", fontSize: 13, outline: "none" }} />{searchQ && <button onClick={() => setSearchQ("")} style={{ background: "none", border: "none", color: "var(--text-faint)", cursor: "pointer" }}><Icon name="x" size={14} /></button>}
+          </div>
+        </div>
+        <div className="scroll" style={{ flex: 1, padding: "4px 12px 16px", display: "flex", flexDirection: "column", gap: 4, minHeight: 0 }}>
+          {filtered.length === 0 && <div style={{ padding: "14px 4px", color: "var(--text-dim)", fontSize: 13 }}>{searchQ ? "No matches." : "No notes — tap New."}</div>}
+          {filtered.map(n => (<div key={n.id} style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <button onClick={() => switchNote(n.id)} style={{ flex: 1, textAlign: "left", cursor: "pointer", borderRadius: 10, padding: "10px 12px", border: "1px solid", borderColor: n.id === (note && note.id) ? "var(--accent)" : "transparent", background: n.id === (note && note.id) ? "var(--accent-soft)" : "transparent", borderLeft: `3px solid ${n.color || "var(--accent)"}`, display: "flex", flexDirection: "column", gap: 3 }}>
+              <span style={{ fontSize: 15 }}>{n.title}</span><span className="kicker">{n.date} · {n.cat}</span>
+            </button>
+            <button className="btn btn-ghost btn-icon" style={{ width: 24, height: 24, color: "var(--text-faint)", flexShrink: 0 }} onClick={() => deleteNote(n.id)} title="Delete"><Icon name="trash" size={12} /></button>
+          </div>))}
+        </div>
+      </div>
+      <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0 }}>
+        {!note ? (<div style={{ padding: 60 }}><EmptyState icon="pen" title="No note selected" hint="Create one to start." /></div>) : (<>
+          <div style={{ padding: "14px 24px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            {editingTitle ? <input autoFocus defaultValue={note.title} onBlur={e => saveTitle(e.target.value)} onKeyDown={e => { if (e.key === "Enter") saveTitle(e.target.value); }} style={{ ...inputStyle, flex: 1, minWidth: 160, fontSize: 20, fontFamily: "Cinzel, serif", fontWeight: 600 }} /> : <h2 style={{ fontSize: 20, flex: 1, minWidth: 160, cursor: "pointer" }} onClick={() => setEditingTitle(true)} title="Click to rename">{note.title}</h2>}
+            {/* Color picker */}
+            <div style={{ display: "flex", gap: 4, alignItems: "center" }}>{NOTE_COLORS.map(c => <button key={c.value} onClick={() => updateNoteMeta("color", c.value)} style={{ width: 18, height: 18, borderRadius: "50%", background: c.value, cursor: "pointer", border: note.color === c.value ? "2px solid var(--text)" : "2px solid var(--line)", padding: 0, appearance: "none", outline: note.color === c.value ? "2px solid var(--accent)" : "none", outlineOffset: 1 }} title={c.label} />)}</div>
+            {/* Category */}
+            <select style={{ ...selectStyle, width: "auto", fontSize: 12, padding: "5px 8px" }} value={note.cat || "note"} onChange={e => updateNoteMeta("cat", e.target.value)}>{NOTE_CATS.map(c => <option key={c}>{c}</option>)}</select>
+            <div style={{ display: "flex", background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: 12, padding: 3 }}>
+              {[["type","type","Type"],["draw","pen","Draw"]].map(([m,ic,lbl]) => (<button key={m} onClick={() => setMode(m)} className="btn btn-ghost" style={{ padding: "7px 14px", borderRadius: 9, border: "none", background: mode === m ? "linear-gradient(180deg, var(--accent), var(--accent-2))" : "transparent", color: mode === m ? "#fff" : "var(--text-dim)", fontWeight: mode === m ? 600 : 400 }}><Icon name={ic} size={15} /> {lbl}</button>))}
+            </div>
+          </div>
+          {mode === "draw" && (<div style={{ padding: "10px 24px", borderBottom: "1px solid var(--line-soft)", display: "flex", alignItems: "center", gap: 16, background: "var(--bg-1)" }}>
+            <div style={{ display: "flex", gap: 4 }}>{[["pen","pen"],["highlight","bolt"],["erase","x"]].map(([t,ic]) => <button key={t} className="btn btn-ghost btn-icon" onClick={() => setTool(t)} style={{ background: tool === t ? "var(--accent-soft)" : "transparent", color: tool === t ? "var(--accent)" : "var(--text-dim)", border: tool === t ? "1px solid var(--accent)" : "1px solid transparent" }}><Icon name={ic} size={18} /></button>)}</div>
+            <div style={{ width: 1, height: 24, background: "var(--line)" }} />
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>{palette.map(cc => <button key={cc} onClick={() => setColor(cc)} style={{ width: 22, height: 22, borderRadius: "50%", background: cc, cursor: "pointer", border: color === cc ? "2px solid var(--text)" : "2px solid var(--line)" }} />)}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span className="kicker">Size</span><input type="range" min="1" max="14" value={size} onChange={e => setSize(+e.target.value)} style={{ accentColor: "var(--accent)" }} /></div>
+            <button className="btn btn-ghost" style={{ marginLeft: "auto" }} onClick={() => setClearSig(s => s + 1)}><Icon name="trash" size={15} /> Clear</button>
+          </div>)}
+          <div className="scroll" style={{ flex: 1, minHeight: 0, padding: mode === "type" ? 0 : "20px 24px", background: mode === "draw" ? "var(--bg-1)" : "transparent" }}>
+            {mode === "type" ? (<div style={{ maxWidth: 760, margin: "0 auto", padding: "34px 28px 120px" }}>
+              <div style={{ display: "flex", gap: 6, marginBottom: 16 }}><span className="tag" style={{ color: note.color || "var(--accent)", borderColor: note.color || "var(--accent)" }}>{note.cat}</span><span className="tag">{note.date}</span><span className="mono" style={{ fontSize: 10, color: "var(--text-faint)", marginLeft: "auto" }}>autosaves</span></div>
+              <div ref={bodyRef} contentEditable suppressContentEditableWarning onBlur={saveBody} onInput={scheduleAutosave} style={{ outline: "none", fontFamily: "Spectral, serif", fontSize: 18, lineHeight: 1.75, color: note.color || "var(--text)", minHeight: 400 }} />
+            </div>) : (<div style={{ width: "100%", height: "100%", minHeight: 520, position: "relative", borderRadius: "var(--radius)", border: "1px solid var(--line)", background: "var(--bg-2)", backgroundImage: "radial-gradient(circle, var(--line) 1px, transparent 1px)", backgroundSize: "24px 24px" }}>
+              <DrawCanvas color={color} sizePx={size} tool={tool} clearSig={clearSig} /><span className="ph-label" style={{ pointerEvents: "none" }}>pencil canvas</span>
+            </div>)}
+          </div>
+        </>)}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   STORY ASSISTANT (v3: shuffle works)
+   ============================================================ */
+/* ============================================================
+   GENERATOR DATA POOLS
+   ============================================================ */
+const GEN = {
+  tavernPre: ["The","Ye Olde","Old","Golden","Silver","Iron","Rusty","Crimson","Black","Drunken","Wandering","Lucky","Broken","Stumbling","Blind","Howling","Laughing","Sleeping","Prancing","Bitter"],
+  tavernNoun: ["Dragon","Flagon","Barrel","Goblin","Stag","Boar","Griffin","Mermaid","Sword","Shield","Troll","Pony","Hen","Kraken","Raven","Fox","Badger","Wolf","Serpent","Goat","Hammer","Crown","Rose","Dwarf","Giant"],
+  tavernAdj: ["smoky","dimly lit","cozy","raucous","eerily quiet","bustling","cramped","lavish","ramshackle","surprisingly clean","underground","floating","treehouse-built","carved into rock","haunted"],
+  tavernDrink: ["Dragonfire Ale","Moonwater Mead","Goblin's Gut Rot","Fey Wine","Dwarven Stout","Elven Dewdrop","Troll Blood Whiskey","Honeyed Grog","Fireball Bourbon","Shadow Stout","Pixie Punch","Sea Serpent Rum","Ghost Pepper Cider","Lich's Tears","Centaur's Reserve"],
+  tavernFood: ["mystery stew","roasted boar","grilled fish","bread and cheese","spiced potatoes","elven greens","dwarven sausages","halfling pie","pickled eggs","mushroom soup","dragon pepper wings","venison chops","honey cakes","salted jerky"],
+  tavernRumor: ["A dragon has been spotted near {location}","The local lord is secretly a {creature}","There's treasure hidden in {location}","A strange plague is spreading from {location}","The thieves' guild is recruiting","A portal to {plane} was seen near {location}","The blacksmith forges cursed weapons","An old crypt beneath town has been opened","Refugees are fleeing from {location}","A noble is offering gold for a dangerous job"],
+  races: ["Human","Elf","Dwarf","Halfling","Half-Orc","Gnome","Tiefling","Dragonborn","Half-Elf","Goliath","Tabaxi","Firbolg","Kenku","Aasimar","Genasi","Changeling","Tortle","Goblin","Lizardfolk","Warforged"],
+  personalityTraits: ["cheerful and talkative","suspicious of strangers","deeply religious","absent-minded scholar","gruff but kind","compulsive liar","nervously twitchy","stoic and reserved","flamboyant showoff","melancholic poet","perpetually hungry","paranoid conspiracist","overly polite","crude and blunt","quietly observant","fiercely loyal","darkly humorous","painfully shy","aggressively competitive","serenely calm"],
+  quirks: ["speaks in third person","collects teeth","hums constantly","has a pet rat","always eating","quotes scripture","talks to invisible friend","gestures wildly","whispers everything","laughs at wrong times","has a nervous tic","never makes eye contact","obsessed with cleanliness","tells the same story repeatedly","smells every food before eating","carries a lucky rock","braids anything stringlike","afraid of birds","counts everything","scratches elaborate doodles"],
+  motivations: ["revenge against an old enemy","finding a lost family member","paying off enormous debts","atoning for past crimes","seeking forbidden knowledge","protecting a dark secret","building a business empire","escaping a prophecy","earning a noble title","finding a cure for a curse","reuniting separated lovers","uncovering their true parentage","proving a conspiracy","guarding a sacred relic","fleeing from a cult"],
+  appearances: ["scarred face","missing an ear","tattoos covering arms","eye patch","shock-white hair","unnaturally tall","hunched posture","immaculate clothing","burn marks on hands","filed-down teeth","heterochromia","braided beard to waist","bald with rune tattoos","prosthetic limb","face half-hidden by hood","jeweled piercings","smells of lavender","covered in mud","wears too many rings","bandaged hands"],
+  itemTypes: ["Sword","Shield","Staff","Amulet","Ring","Cloak","Boots","Gauntlets","Helm","Wand","Bow","Dagger","Armor","Belt","Circlet","Lantern","Quiver","Horn","Chalice","Orb"],
+  itemAdj: ["Blazing","Frozen","Whispering","Shadowforged","Thunderstruck","Moonlit","Sunforged","Spectral","Abyssal","Celestial","Verdant","Bloodied","Gilded","Runed","Ancient","Prismatic","Ironbound","Feywoven","Nightfall","Stormborn"],
+  itemProp: ["grants darkvision 60ft","glows near undead","deals +1d6 fire damage","grants advantage on saves vs fear","can cast Misty Step 1/day","whispers warnings of danger","heals 1d4 HP at dawn","allows breathing underwater","grants +1 AC","makes wielder immune to charm","sheds bright light 20ft","translates one language","grants resistance to cold","lets you speak with animals 1/day","stores one spell up to 3rd level","turns invisible when not worn","grants +2 to initiative","detects poison within 10ft","grants feather fall at will","can conjure a spectral steed 1/day"],
+  rarities: [{name:"Common",color:"var(--text-dim)"},{name:"Uncommon",color:"var(--jade)"},{name:"Rare",color:"var(--accent)"},{name:"Very Rare",color:"var(--gold)"},{name:"Legendary",color:"var(--accent-2)"}],
+  shopTypes: ["Blacksmith","Apothecary","General Store","Enchanter","Tailor","Jeweler","Bookshop","Herbalist","Fletcher","Curio Shop","Pawn Shop","Alchemist","Armorer","Cartographer","Exotic Pets","Tavern Supply","Tinker","Chandler","Tanner","Poisoner"],
+  shopItems: {Blacksmith:["Longsword","Chainmail","Shield","Dagger","Warhammer","Horseshoes","Iron Spikes","Gauntlets"],Apothecary:["Healing Potion","Antidote","Potion of Resistance","Poultice","Herbal Tea","Smelling Salts","Sleeping Draught","Burn Salve"],Enchanter:["Scroll of Protection","Spell Components","Enchanted Quill","Arcane Focus","Wand of Sparks","Glowing Crystal","Runed Stone","Bag of Holding"],"General Store":["Rope 50ft","Rations (5 days)","Torch (10)","Bedroll","Waterskin","Tinderbox","Lamp Oil","Chalk"],default:["Mysterious Trinket","Rare Component","Fine Goods","Specialty Item","Imported Ware","Handmade Craft","Vintage Stock","Collector's Piece"]},
+  trapTypes: ["Pit Trap","Poison Dart","Swinging Blade","Falling Net","Flame Jet","Collapsing Ceiling","Poisoned Needle","Glyph of Warding","Pressure Plate Spikes","Rolling Boulder","Arrow Volley","Acid Spray","Lightning Arc","Freezing Mist","Teleportation Trap","Alarm Ward","Sleep Gas","Illusory Floor","Crushing Walls","Magical Snare"],
+  trapTriggers: ["pressure plate","tripwire","opening a door","picking up an object","speaking a wrong password","stepping on a specific tile","breaking a seal","pulling a lever","touching a statue","reading an inscription"],
+  environments: ["Forest","Cave","Dungeon","Swamp","Mountain","Desert","Ruins","Coastal","Urban","Underdark","Feywild","Graveyard","Frozen Waste","Volcano","Planar Rift"],
+  creaturesLow: ["2d4 Goblins","1d4 Wolves","1d6 Skeletons","2 Giant Spiders","1d4 Kobolds","1 Ogre","2d6 Rats","1d4 Zombies","1 Harpy","2 Bugbears","1d4 Stirges","1 Owlbear","3 Bandits","1 Giant Scorpion","2 Vine Blights"],
+  creaturesMid: ["1d4 Gnolls + 1 Gnoll Fang","2 Ogres","1 Troll","1d4 Ghosts","2 Basilisks","1 Manticore","3d4 Lizardfolk","1 Displacer Beast","2 Minotaurs","1 Phase Spider","1 Spectator","3 Gargoyles","1d4 Harpies","1 Flameskull","2 Gricks"],
+  creaturesHigh: ["1 Young Dragon","1d4 Trolls","2 Mind Flayers","1 Beholder Zombie","3 Wraiths","1 Hydra","2 Elementals","1 Medusa","1d4 Vampiric Mists","1 Stone Golem","2 Chain Devils","1 Spirit Naga","1 Oni + 1d4 Ogres","3 Wights + 1d6 Zombies","1 Roc"],
+  weatherCond: ["Clear skies","Overcast","Light rain","Heavy rain","Thunderstorm","Fog","Snow","Blizzard","Hailstorm","Scorching heat","Dust storm","Freezing wind","Misty drizzle","Eerie calm","Unnatural darkness","Blood-red sky","Arcane aurora","Ash fall"],
+  weatherEffect: ["no special effect","disadvantage on Perception checks","difficult terrain outdoors","ranged attacks at disadvantage beyond 30ft","risk of lightning (1 on d20 per hour)","heavily obscured beyond 60ft","half movement speed outdoors","exhaustion without cold gear (CON DC 12/hr)","1d4 bludgeoning damage per minute exposed","exhaustion without water (CON DC 14/hr)","visibility 30ft max","extreme cold: CON DC 10 or 1 exhaustion/hr","light obscurement","animals are unsettled, WIS DC 12 to calm mounts","magical darkness, darkvision reduced by half","+1d4 necrotic damage from prolonged exposure","spellcasters feel energized, +1 spell slot","breathing hazard, CON DC 10/hr"],
+  puzzleTypes: ["Riddle","Logic puzzle","Combination lock","Pattern sequence","Mirror puzzle","Weight balance","Symbol matching","Maze navigation","Memory challenge","Elemental alignment"],
+  riddles: ["I have cities but no houses, forests but no trees, rivers but no water. What am I?|A map","The more you take, the more you leave behind. What am I?|Footsteps","I speak without a mouth and hear without ears. I have nobody but come alive with wind. What am I?|An echo","I can be cracked, made, told, and played. What am I?|A joke","What has keys but no locks, space but no rooms, and you can enter but can't go inside?|A keyboard","Feed me and I live, give me a drink and I die. What am I?|Fire","I have a head and tail but no body. What am I?|A coin","What goes up but never comes down?|Your age","The more of me there is, the less you see. What am I?|Darkness","I am not alive but I grow; I don't have lungs but I need air. What am I?|Fire"],
+  questHooks: ["A merchant's caravan has vanished on the {location} road","Children are disappearing from the village near {location}","An ancient seal beneath {location} has cracked","A noble requests escort through {location}","Strange lights have been seen at night near {location}","A bounty has been posted for a creature terrorizing {location}","A dying soldier brings a coded message from {location}","The water supply has been poisoned — the source is in {location}","A rival adventuring party challenges you to reach {location} first","An artifact of great power was last seen in {location}","A ghost haunts {location} and demands justice","The local temple has been desecrated — clues point to {location}"],
+  locations: ["the old mill","Darkhollow Forest","the mountain pass","Greywater Marsh","the abandoned mine","Thornfield Ruins","the coastal cliffs","Shadowfell Gate","the king's highway","Crystalpeak Caverns","the eastern frontier","Boneyard Gulch"],
+  planes: ["the Shadowfell","the Feywild","the Abyss","Mechanus","the Astral Sea","Limbo","the Nine Hells","Elysium"],
+  creatures: ["vampire","werewolf","changeling","lich","hag","doppelganger","demon","fey lord"],
+};
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const pickN = (arr, n) => { const s = [...arr]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } return s.slice(0, n); };
+const rng = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+const fillTemplate = (t) => t.replace(/\{location\}/g, pick(GEN.locations)).replace(/\{creature\}/g, pick(GEN.creatures)).replace(/\{plane\}/g, pick(GEN.planes));
+
+/* ============================================================
+   GENERATOR FUNCTIONS
+   ============================================================ */
+function genTavern() {
+  return { name: pick(GEN.tavernPre) + " " + pick(GEN.tavernNoun), vibe: pick(GEN.tavernAdj), barkeep: generateName() + " — " + pick(GEN.personalityTraits), drink: pick(GEN.tavernDrink) + " (" + rng(1,8) + " cp)", food: pick(GEN.tavernFood) + " (" + rng(2,15) + " cp)", rumor: fillTemplate(pick(GEN.tavernRumor)) };
+}
+function genNPC() {
+  const race = pick(GEN.races); const cls = pick(DND_CLASSES);
+  return { name: generateName(true), race, cls, personality: pick(GEN.personalityTraits), quirk: pick(GEN.quirks), motivation: pick(GEN.motivations), appearance: pick(GEN.appearances) };
+}
+function genItem() {
+  const rar = pick(GEN.rarities); const type = pick(GEN.itemTypes);
+  return { name: pick(GEN.itemAdj) + " " + type, type, rarity: rar, property: pick(GEN.itemProp), lore: "Forged in " + pick(GEN.locations) + " during an age long forgotten." };
+}
+function genShop() {
+  const type = pick(GEN.shopTypes); const pool = GEN.shopItems[type] || GEN.shopItems.default;
+  const items = pickN(pool, rng(4, 6)).map(i => ({ name: i, price: rng(1, 200) + " gp", qty: rng(1, 10) }));
+  return { name: generateName() + "'s " + type, type, keeper: generateName() + " — " + pick(GEN.personalityTraits), items };
+}
+function genLoot(tier) {
+  const t = tier || pick(["low","mid","high"]);
+  const coins = t === "high" ? { gp: rng(200, 1500), pp: rng(10, 80) } : t === "mid" ? { gp: rng(30, 300), sp: rng(50, 500) } : { gp: rng(2, 30), sp: rng(10, 100), cp: rng(50, 500) };
+  const gems = t !== "low" ? pickN(["Ruby","Sapphire","Emerald","Diamond","Opal","Topaz","Amethyst","Pearl","Jade","Garnet","Moonstone","Lapis Lazuli"], rng(1,3)).map(g => g + " (" + rng(10, 500) + " gp)") : [];
+  const item = t === "high" ? genItem() : t === "mid" && Math.random() > 0.4 ? genItem() : null;
+  return { tier: t, coins, gems, item };
+}
+function genTrap() {
+  const dc = rng(10, 18); const dmg = rng(1, 4) + "d" + pick(["6","8","10"]);
+  return { type: pick(GEN.trapTypes), trigger: pick(GEN.trapTriggers), dc, damage: dmg + " (" + pick(["fire","piercing","poison","bludgeoning","slashing","acid","cold","lightning","necrotic"]) + ")", disarm: "DC " + dc + " " + pick(["Thieves' Tools","Arcana check","Athletics check","Investigation check","Dispel Magic"]) };
+}
+function genEncounter(partySize) {
+  const env = pick(GEN.environments); const diff = pick(["Easy","Medium","Hard","Deadly"]);
+  const pool = diff === "Deadly" || diff === "Hard" ? GEN.creaturesHigh : diff === "Medium" ? GEN.creaturesMid : GEN.creaturesLow;
+  return { environment: env, difficulty: diff, creatures: pickN(pool, rng(1, 2)), twist: pick(["Ambush — enemies have surprise","Environmental hazard mid-fight","Reinforcements arrive in round 3","One enemy tries to flee at half HP","A neutral party watches from nearby","Terrain shifts mid-battle","An innocent bystander is in danger","The enemies have a hostage","Magical darkness/fog covers the area","A trap triggers during combat"]) };
+}
+function genRumor() {
+  return { text: fillTemplate(pick(GEN.tavernRumor)), truth: pick(["Completely true","Mostly true","Half-true","Mostly false","Total fabrication"]), source: pick(["drunk patron","nervous merchant","street urchin","retired soldier","town crier","mysterious stranger","overheard argument","old journal","graffiti on a wall","dying man's confession"]) };
+}
+function genWeather() {
+  const i = Math.floor(Math.random() * GEN.weatherCond.length);
+  return { condition: GEN.weatherCond[i], temperature: pick(["freezing","cold","cool","mild","warm","hot","sweltering"]), wind: pick(["calm","light breeze","moderate wind","strong gusts","gale force","eerie stillness"]), effect: GEN.weatherEffect[i % GEN.weatherEffect.length] };
+}
+function genPuzzle() {
+  const type = pick(GEN.puzzleTypes);
+  if (type === "Riddle") { const r = pick(GEN.riddles).split("|"); return { type, description: r[0], solution: r[1], hint: "Think literally about the words." }; }
+  if (type === "Combination lock") { const combo = [rng(1,9), rng(1,9), rng(1,9)]; return { type, description: `A three-dial lock. Clue: "The first is the legs of a ${pick(["spider","dog","snake","cat"])}. The second is eyes of ${pick(["a cyclops","a beholder","a man","an owl"])}. The third is horns of ${pick(["a unicorn","a demon","a bull","a ram"])}."`, solution: combo.join("-"), hint: "Count the body parts." }; }
+  if (type === "Pattern sequence") { const start = rng(2,5); const mult = rng(2,4); const seq = Array.from({length:5}, (_,i) => start * Math.pow(mult, i)); return { type, description: "Complete the sequence: " + seq.slice(0,4).join(", ") + ", ?", solution: String(seq[4]), hint: "Each number is multiplied by " + mult }; }
+  return { type, description: `A ${type.toLowerCase()} blocks the path. ${pick(["Runes glow on the wall.","Colored crystals line the door.","Stone tiles form a grid.","Mirrors reflect light in patterns.","Elemental symbols circle the lock."])}`, solution: "DM determines based on player approach", hint: pick(["Look for environmental clues","Try different elemental combinations","The answer is hidden in the room","Detect Magic reveals the pattern"]) };
+}
+function genQuest() {
+  return { hook: fillTemplate(pick(GEN.questHooks)), reward: rng(50, 800) + " gp" + (Math.random() > 0.5 ? " + " + genItem().name : ""), patron: generateName(true) + " (" + pick(["noble","merchant","priest","guard captain","village elder","mysterious stranger","child","ghost"]) + ")", complication: pick(["The patron is lying about their motives","Another group is already on the job","The target is not what it seems","A betrayal awaits at the destination","The reward is cursed","Time limit — must complete in 3 days","Collateral damage is unavoidable","An innocent will suffer if the quest succeeds","The real enemy is someone the party trusts","The quest location has moved"]) };
+}
+
+/* ============================================================
+   DM TOOLS SCREEN (replaces Assistant)
+   ============================================================ */
+function GeneratorResult({ title, icon, data, onReroll }) {
+  if (!data) return null;
+  return (<div className="panel-raised" style={{ padding: 16, animation: "modalIn 200ms ease" }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Icon name={icon} size={18} style={{ color: "var(--accent)" }} /><span style={{ fontFamily: "Cinzel, serif", fontSize: 16 }}>{title}</span></div>
+      <button className="btn btn-ghost" onClick={onReroll} style={{ fontSize: 11 }}><Icon name="refresh" size={14} /> Reroll</button>
+    </div>
+    {Object.entries(data).map(([k, v]) => {
+      if (v === null || v === undefined) return null;
+      if (Array.isArray(v)) return (<div key={k} style={{ marginBottom: 6 }}><span className="kicker">{k}</span>{v.map((item, i) => <div key={i} className="tag" style={{ display: "inline-block", margin: "2px 4px 2px 0", padding: "3px 8px", fontSize: 12 }}>{typeof item === "object" ? `${item.name} — ${item.price} (×${item.qty})` : item}</div>)}</div>);
+      if (typeof v === "object" && v.name) return (<div key={k} style={{ marginBottom: 6 }}><span className="kicker">{k}</span><div style={{ fontSize: 13, color: "var(--text)" }}><span style={{ color: v.color || "var(--accent)" }}>[{v.name}]</span> {v.type || ""}</div></div>);
+      if (typeof v === "object" && !v.name) return (<div key={k} style={{ marginBottom: 6 }}><span className="kicker">{k}</span><span className="mono" style={{ fontSize: 12 }}>{Object.entries(v).map(([ck,cv]) => `${cv} ${ck}`).join(" · ")}</span></div>);
+      return (<div key={k} style={{ marginBottom: 6 }}><span className="kicker">{k}</span><div style={{ fontSize: 13, color: "var(--text)", lineHeight: 1.5 }}>{String(v)}</div></div>);
+    })}
+  </div>);
+}
+
+function PlayerPicker({ party }) {
+  const [picked, setPicked] = useState(null);
+  const [spinning, setSpinning] = useState(false);
+  const spin = () => {
+    if (!party.length || spinning) return;
+    setSpinning(true); setPicked(null);
+    let ticks = 0; const total = 12 + Math.floor(Math.random() * 8);
+    const iv = setInterval(() => { setPicked(party[ticks % party.length]); ticks++; if (ticks >= total) { clearInterval(iv); setSpinning(false); } }, 100 + ticks * 12);
+  };
+  return (<div className="panel" style={{ padding: 16 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}><Icon name="user" size={18} style={{ color: "var(--accent)" }} /><span style={{ fontFamily: "Cinzel, serif", fontSize: 16 }}>Player Picker</span></div>
+    {party.length === 0 ? <div style={{ color: "var(--text-dim)", fontSize: 13 }}>Add players on the Home tab first.</div> : (<>
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>{party.map(p => (<span key={p.id} style={{ padding: "6px 12px", borderRadius: 10, border: "1px solid", borderColor: picked && picked.id === p.id ? "var(--accent)" : "var(--line)", background: picked && picked.id === p.id ? "var(--accent-soft)" : "transparent", fontFamily: "Cinzel, serif", fontSize: 14, transition: "all 100ms ease", transform: picked && picked.id === p.id && !spinning ? "scale(1.15)" : "scale(1)" }}>{p.name}</span>))}</div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button className="btn btn-primary" onClick={spin} disabled={spinning}><Icon name="dice" size={16} /> {spinning ? "Choosing…" : "Pick random"}</button>
+        {picked && !spinning && <span style={{ fontFamily: "Cinzel, serif", fontSize: 18, color: "var(--accent)", alignSelf: "center" }}>→ {picked.name}!</span>}
+      </div>
+    </>)}
+  </div>);
+}
+
+function SessionPrepDashboard() {
+  const g = useGame();
+  const d = g.data; const c = d.campaign || {};
+  const codex = d.codex || {};
+  const activeQuests = (codex.quests || []).filter(q => (q.sub || "").toLowerCase().includes("active"));
+  const coldQuests = (codex.quests || []).filter(q => (q.sub || "").toLowerCase().includes("cold") || (q.sub || "").toLowerCase().includes("stale"));
+  const currentChapter = (codex.chapters || []).find(ch => ch.cur) || (codex.chapters || [])[0];
+  const npcsWithTags = (codex.npcs || []).filter(n => (n.tags || []).length > 0);
+  const recentNotes = (d.notes || []).slice(0, 3);
+  const combatReady = (d.combat || []).length > 0;
+  const bestiary = d.bestiary || [];
+  return (<div className="panel" style={{ padding: 18 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><Icon name="bolt" size={20} style={{ color: "var(--accent)" }} /><span style={{ fontFamily: "Cinzel, serif", fontSize: 18 }}>Session Prep</span><span className="tag tag-accent">Session {c.session || 1}</span></div>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div><span className="kicker">Current Chapter</span><div style={{ fontSize: 14, marginTop: 4 }}>{currentChapter ? currentChapter.title : "None set"}</div>{currentChapter && currentChapter.synopsis && <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>{currentChapter.synopsis.slice(0, 100)}…</div>}</div>
+      <div><span className="kicker">Active Quests ({activeQuests.length})</span>{activeQuests.length === 0 ? <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 4 }}>No active quests</div> : activeQuests.slice(0, 4).map(q => <div key={q.id} style={{ fontSize: 13, marginTop: 3, display: "flex", gap: 4, alignItems: "center" }}><span style={{ color: "var(--jade)" }}>●</span> {q.title}</div>)}</div>
+      <div><span className="kicker">Cold Leads ({coldQuests.length})</span>{coldQuests.slice(0, 3).map(q => <div key={q.id} style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 3 }}>{q.title}</div>)}{coldQuests.length === 0 && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 4 }}>None</div>}</div>
+      <div><span className="kicker">Key NPCs</span>{npcsWithTags.slice(0, 4).map(n => <div key={n.id} style={{ fontSize: 12, marginTop: 3 }}><span style={{ color: (n.sub || "").includes("hostile") ? "var(--danger)" : (n.sub || "").includes("ally") ? "var(--jade)" : "var(--text-dim)" }}>●</span> {n.title} <span style={{ color: "var(--text-faint)", fontSize: 11 }}>({n.sub})</span></div>)}{npcsWithTags.length === 0 && <div style={{ fontSize: 12, color: "var(--text-faint)", marginTop: 4 }}>No NPCs yet</div>}</div>
+    </div>
+    <div className="rule" style={{ margin: "12px 0" }} />
+    <div style={{ display: "flex", gap: 16, fontSize: 12 }}>
+      <span className="mono"><span style={{ color: "var(--accent)" }}>{(c.party || []).length}</span> players</span>
+      <span className="mono"><span style={{ color: "var(--accent)" }}>{bestiary.length}</span> bestiary</span>
+      <span className="mono"><span style={{ color: combatReady ? "var(--danger)" : "var(--text-faint)" }}>{combatReady ? "⚔ Combat active" : "No combat"}</span></span>
+      <span className="mono"><span style={{ color: "var(--accent)" }}>{(d.notes || []).length}</span> notes</span>
+    </div>
+    {recentNotes.length > 0 && (<><div className="kicker" style={{ marginTop: 10 }}>Recent Notes</div>{recentNotes.map(n => <div key={n.id} style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>• {n.title} <span style={{ color: "var(--text-faint)" }}>({n.date})</span></div>)}</>)}
+  </div>);
+}
+
+function DMToolsScreen({ openDice }) {
+  const g = useGame();
+  const party = (g.data.campaign || {}).party || [];
+  const SUGGESTIONS = g.data.suggestions || [];
+  const dials = g.data.dials || {};
+  const campaign = g.data.campaign || {};
+  const [activeGen, setActiveGen] = useState(null);
+  const [genResult, setGenResult] = useState(null);
+  const [deckCards, setDeckCards] = useState(SUGGESTIONS);
+  const [deckIdx, setDeckIdx] = useState(0);
+  const [leaving, setLeaving] = useState(null);
+  const [kept, setKept] = useState(g.data.kept || []);
+  const [deckGen, setDeckGen] = useState(false);
+  const [view, setView] = useState("tools"); // tools | deck
+
+  const generators = [
+    { key: "tavern", label: "Tavern", icon: "home", fn: genTavern },
+    { key: "npc", label: "NPC", icon: "user", fn: genNPC },
+    { key: "item", label: "Magic Item", icon: "bolt", fn: genItem },
+    { key: "shop", label: "Shop", icon: "coin", fn: genShop },
+    { key: "loot", label: "Loot", icon: "layers", fn: genLoot },
+    { key: "trap", label: "Trap", icon: "skull", fn: genTrap },
+    { key: "encounter", label: "Encounter", icon: "swords", fn: genEncounter },
+    { key: "rumor", label: "Rumor", icon: "eye", fn: genRumor },
+    { key: "weather", label: "Weather", icon: "spark", fn: genWeather },
+    { key: "puzzle", label: "Puzzle", icon: "gear", fn: genPuzzle },
+    { key: "quest", label: "Quest Hook", icon: "scroll", fn: genQuest },
+  ];
+
+  const runGen = (gen) => { setActiveGen(gen.key); setGenResult(gen.fn()); };
+
+  // Suggestion deck
+  const top = deckCards[deckIdx]; const remaining = deckCards.length - deckIdx;
+  const deckAct = (kind) => { if (!top) return; setLeaving(kind); if (kind === "keep") setKept(k => [top.title, ...k]); setTimeout(() => { setLeaving(null); setDeckIdx(i => i + 1); }, 360); };
+  const reshuffle = () => { setDeckGen(true); setTimeout(() => { const shuffled = [...SUGGESTIONS]; for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; } setDeckGen(false); setDeckCards(shuffled); setDeckIdx(0); }, 1100); };
+
+  return (
+    <div style={{ display: "flex", height: "100%", minHeight: 0 }}>
+      {/* Sidebar */}
+      <div className="scroll dmc-sidebar" style={{ width: 260, flexShrink: 0, borderRight: "1px solid var(--line)", background: "var(--bg-1)", padding: 16, minHeight: 0 }}>
+        <div className="kicker">DM Tools</div><h2 style={{ fontSize: 20, marginTop: 4 }}>Toolkit</h2>
+        <div style={{ display: "flex", background: "var(--bg-2)", border: "1px solid var(--line)", borderRadius: 10, padding: 3, marginTop: 12 }}>
+          {[["tools","Tools"],["deck","Story Deck"]].map(([k,l]) => <button key={k} onClick={() => setView(k)} className="btn btn-ghost" style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: "none", background: view === k ? "var(--accent)" : "transparent", color: view === k ? "#fff" : "var(--text-dim)", fontWeight: view === k ? 600 : 400, fontSize: 12, justifyContent: "center" }}>{l}</button>)}
+        </div>
+        {view === "tools" ? (<>
+          <div className="rule-gold" style={{ margin: "14px 0 10px" }}>Generators</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+            {generators.map(gen => (<button key={gen.key} onClick={() => runGen(gen)} className="btn btn-ghost" style={{ justifyContent: "flex-start", padding: "8px 10px", fontSize: 13, borderRadius: 8, color: activeGen === gen.key ? "var(--accent)" : "var(--text-dim)", background: activeGen === gen.key ? "var(--accent-soft)" : "transparent", border: "1px solid", borderColor: activeGen === gen.key ? "var(--accent)" : "transparent" }}><Icon name={gen.icon} size={15} /> {gen.label}</button>))}
+          </div>
+          <div className="rule-gold" style={{ margin: "14px 0 10px" }}>Quick Actions</div>
+          <button className="btn" style={{ width: "100%", justifyContent: "center", marginBottom: 6 }} onClick={openDice}><Icon name="dice" size={16} /> Open Dice</button>
+        </>) : (<>
+          <div className="rule-gold" style={{ margin: "14px 0 10px" }}>Dials</div>
+          {Object.entries(dials).map(([l,n]) => (<div key={l} style={{ marginBottom: 10 }}><div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 3 }}><span>{l}</span><span className="mono" style={{ color: "var(--text-faint)" }}>{n}/5</span></div><div style={{ display: "flex", gap: 3 }}>{[0,1,2,3,4].map(i => <span key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: i < n ? "var(--accent)" : "var(--line)" }} />)}</div></div>))}
+          <div className="rule-gold" style={{ margin: "14px 0 10px" }}>Context</div>
+          <div className="mono" style={{ fontSize: 10, color: "var(--text-dim)", lineHeight: 1.8 }}>region · {campaign.region || "—"}<br/>factions · {(g.data.codex||{}).factions ? g.data.codex.factions.length : 0}<br/>party · {party.length ? `${party.length} members` : "none"}</div>
+          <button className="btn" style={{ width: "100%", marginTop: 12, justifyContent: "center" }} onClick={reshuffle} disabled={SUGGESTIONS.length === 0}><Icon name="refresh" size={16} /> Reshuffle</button>
+        </>)}
+      </div>
+
+      {/* Main area */}
+      <div className="scroll" style={{ flex: 1, minWidth: 0, minHeight: 0, padding: "20px 28px 120px" }}>
+        {view === "tools" ? (<>
+          <SessionPrepDashboard />
+          <div style={{ marginTop: 16 }}><PlayerPicker party={party} /></div>
+          <div className="rule-gold" style={{ margin: "18px 0 14px" }}>Generators — tap a tool in the sidebar</div>
+          {!genResult ? (<div className="dmc-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
+            {generators.map(gen => (<button key={gen.key} className="panel" onClick={() => runGen(gen)} style={{ padding: 14, textAlign: "center", cursor: "pointer" }}><Icon name={gen.icon} size={24} style={{ color: "var(--accent)", margin: "0 auto 6px" }} /><div style={{ fontFamily: "Cinzel, serif", fontSize: 12 }}>{gen.label}</div></button>))}
+          </div>) : (
+            <GeneratorResult title={generators.find(g2 => g2.key === activeGen)?.label || "Result"} icon={generators.find(g2 => g2.key === activeGen)?.icon || "spark"} data={genResult} onReroll={() => { const gen = generators.find(g2 => g2.key === activeGen); if (gen) setGenResult(gen.fn()); }} />
+          )}
+        </>) : (<>
+          {/* Suggestion Deck (preserved) */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+            <div><div className="kicker">Suggestion deck</div><h1 style={{ fontSize: 26, marginTop: 4 }}>{remaining > 0 ? `${remaining} cards` : (SUGGESTIONS.length === 0 ? "No ideas" : "Deck empty")}</h1></div>
+            <span className="tag tag-jade"><Icon name="check" size={12} /> {kept.length} kept</span>
+          </div>
+          <div style={{ position: "relative", marginTop: 16, minHeight: 360 }}>
+            {deckGen ? (<div className="panel" style={{ position: "absolute", inset: "0 40px", display: "grid", placeItems: "center" }}><div style={{ textAlign: "center" }}><Icon name="spark" size={36} style={{ color: "var(--accent)", margin: "0 auto" }} /><div style={{ fontFamily: "Cinzel, serif", marginTop: 12 }}>Consulting the threads…</div></div></div>
+            ) : top ? (<>
+              {deckCards[deckIdx+1] && <div className="panel" style={{ position: "absolute", inset: "16px 56px", transform: "translateY(14px) scale(0.96)", opacity: 0.5 }} />}
+              <div className="panel-raised" key={top.id} style={{ position: "absolute", inset: "0 40px", padding: 26, display: "flex", flexDirection: "column", transition: "transform 360ms cubic-bezier(.4,0,.2,1), opacity 360ms ease", transform: leaving === "keep" ? "translateX(60%) rotate(8deg)" : leaving === "banish" ? "translateX(-60%) rotate(-8deg)" : "none", opacity: leaving ? 0 : 1, boxShadow: "var(--shadow)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between" }}><span className="tag tag-accent">{top.tag}</span><span className="mono" style={{ fontSize: 11, color: "var(--text-faint)" }}>{deckIdx+1}/{deckCards.length}</span></div>
+                <h1 style={{ fontSize: 26, marginTop: 14, lineHeight: 1.15 }}>{top.title}</h1>
+                <p style={{ fontSize: 15, lineHeight: 1.6, marginTop: 12 }}>{top.body}</p>
+                <div style={{ display: "flex", gap: 6, marginTop: 12, flexWrap: "wrap" }}>{(top.chips||[]).map(c => <span key={c} className="tag">{c}</span>)}</div>
+                <div className="panel" style={{ marginTop: "auto", padding: 12, background: "var(--accent-soft)" }}>
+                  <div style={{ display: "flex", gap: 10 }}><Icon name="spark" size={16} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} /><div><span className="kicker" style={{ color: "var(--accent)" }}>Why this fits</span><div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 3 }}>{top.why}</div></div></div>
+                </div>
+              </div>
+            </>) : (<div className="panel" style={{ position: "absolute", inset: "0 40px", display: "grid", placeItems: "center", borderStyle: "dashed" }}>
+              <div style={{ textAlign: "center" }}><Icon name="check" size={32} style={{ color: "var(--jade)", margin: "0 auto" }} /><div style={{ fontFamily: "Cinzel, serif", marginTop: 10 }}>{SUGGESTIONS.length === 0 ? "No ideas" : "Deck cleared"}</div>{SUGGESTIONS.length > 0 && <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={reshuffle}><Icon name="refresh" size={15} /> Deal again</button>}</div>
+            </div>)}
+          </div>
+          {top && !deckGen && (<div style={{ display: "flex", justifyContent: "center", gap: 14, marginTop: 14 }}>
+            <button className="btn" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} onClick={() => deckAct("banish")}><Icon name="x" size={16} /> Banish</button>
+            <button className="btn btn-primary" onClick={() => deckAct("keep")}><Icon name="check" size={16} /> Keep</button>
+          </div>)}
+        </>)}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   DICE DRAWER (v3: combat conditions, auto-init roll, random name)
+   ============================================================ */
+function DiceDrawer({ open, onClose, sound, setSound }) {
+  const g = useGame();
+  const [tab, setTab] = useState("roll");
+  const [counts, setCounts] = useState({ d20: 1 });
+  const [mod, setMod] = useState(0);
+  const [adv, setAdv] = useState(null);
+  const [rolling, setRolling] = useState(false);
+  const [result, setResult] = useState(null);
+  const [spin, setSpin] = useState(0);
+  const [exprInput, setExprInput] = useState("");
+  const [addCombModal, setAddCombModal] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [condDropId, setCondDropId] = useState(null);
+  const [secretRoll, setSecretRoll] = useState(false);
+  const cycleRef = useRef(null);
+
+  const history = g.data.diceHistory || [];
+  const combat = g.data.combat || [];
+  const favorites = g.data.favoriteRolls || [];
+  const combatRound = g.data.combatRound || 1;
+  const combatTurn = g.data.combatTurn || 0;
+
+  const selected = DICE.filter(d => counts[d] > 0);
+  const bump = (d, n) => setCounts(c => { const v = Math.max(0, (c[d] || 0) + n); const nc = { ...c }; if (v === 0) delete nc[d]; else nc[d] = v; return nc; });
+
+  const rollExpression = (expr) => {
+    const parsed = parseDiceExpr(expr); if (!parsed) return;
+    playDiceSound(sound);
+    const detailParts = parsed.groups.map(gr => gr.dropped.length > 0 ? `[${gr.rolls}] keep [${gr.kept}]` : `[${gr.rolls}]`);
+    const detail = detailParts.join(" + ") + (parsed.modifier ? ` ${parsed.modifier > 0 ? "+" : ""}${parsed.modifier}` : "");
+    const now = new Date(); const ts = now.getHours().toString().padStart(2,"0") + ":" + now.getMinutes().toString().padStart(2,"0");
+    const entry = { expr, detail: detail + " = " + parsed.total, who: "custom", t: ts, isCrit: parsed.isCrit, isNat1: parsed.isNat1, secret: secretRoll };
+    setResult({ total: parsed.total, parts: parsed.groups, expr, isCrit: parsed.isCrit, isNat1: parsed.isNat1, modifier: parsed.modifier });
+    g.update(data => ({ ...data, diceHistory: [entry, ...data.diceHistory].slice(0, 30) }));
+  };
+
+  const doRoll = () => {
+    if (selected.length === 0 || rolling) return; playDiceSound(sound); setRolling(true); setResult(null);
+    let ticks = 0; cycleRef.current = setInterval(() => { setSpin(s => s + 1); ticks++; if (ticks > 12) { clearInterval(cycleRef.current); finishRoll(); } }, 55);
+  };
+  const finishRoll = () => {
+    const expr = selected.map(d => `${counts[d]}${d}`).join("+") + (adv === "adv" ? "kh1" : adv === "dis" ? "kl1" : "") + (mod > 0 ? `+${mod}` : mod < 0 ? `${mod}` : "");
+    const parsed = parseDiceExpr(expr); if (!parsed) { setRolling(false); return; }
+    const detailParts = parsed.groups.map(gr => gr.dropped.length > 0 ? `[${gr.rolls}] keep [${gr.kept}]` : `[${gr.rolls}]`);
+    const detail = detailParts.join(" + ") + (parsed.modifier ? ` ${parsed.modifier > 0 ? "+" : ""}${parsed.modifier}` : "");
+    const now = new Date(); const ts = now.getHours().toString().padStart(2,"0") + ":" + now.getMinutes().toString().padStart(2,"0");
+    const entry = { expr, detail: detail + " = " + parsed.total, who: "manual", t: ts, isCrit: parsed.isCrit, isNat1: parsed.isNat1, secret: secretRoll };
+    setResult({ total: parsed.total, parts: parsed.groups, expr, isCrit: parsed.isCrit, isNat1: parsed.isNat1, modifier: parsed.modifier });
+    g.update(data => ({ ...data, diceHistory: [entry, ...data.diceHistory].slice(0, 30) })); setRolling(false);
+  };
+  const clearHistory = () => g.update(data => ({ ...data, diceHistory: [] }));
+  const copyResult = () => { if (!result) return; try { navigator.clipboard.writeText(`${result.expr} → ${result.total}`); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch (e) {} };
+
+  // Combat
+  const ordered = useMemo(() => [...combat].sort((a, b) => b.init - a.init), [combat]);
+  const setInit = (id, v) => g.update(data => ({ ...data, combat: data.combat.map(x => x.id === id ? { ...x, init: Math.max(0, v) } : x) }));
+  const setCombatHp = (id, v) => g.update(data => ({ ...data, combat: data.combat.map(x => x.id === id ? { ...x, hp: Math.max(0, Math.min(x.max || 999, v)) } : x) }));
+  const removeCombatant = (id) => g.update(data => ({ ...data, combat: data.combat.filter(x => x.id !== id) }));
+  const addCombSave = (c) => { g.update(data => ({ ...data, combat: [...data.combat, c] })); setAddCombModal(false); };
+  const nextTurn = () => { if (!ordered.length) return; const next = combatTurn + 1; if (next >= ordered.length) g.update(data => ({ ...data, combatTurn: 0, combatRound: (data.combatRound || 1) + 1 })); else g.update(data => ({ ...data, combatTurn: next })); };
+  const prevTurn = () => { if (!ordered.length) return; if (combatTurn === 0) { if (combatRound > 1) g.update(data => ({ ...data, combatTurn: ordered.length - 1, combatRound: (data.combatRound || 1) - 1 })); } else g.update(data => ({ ...data, combatTurn: data.combatTurn - 1 })); };
+  const resetCombat = () => { g.update(data => ({ ...data, combat: [], combatRound: 1, combatTurn: 0 })); setConfirmReset(false); };
+  // Auto initiative
+  const autoRollInit = () => {
+    playDiceSound(sound);
+    g.update(data => ({ ...data, combat: data.combat.map(c => ({ ...c, init: rollDie(20) })) }));
+  };
+  // Combat conditions
+  const addCombCond = (id, cond) => { if (!cond) return; g.update(data => ({ ...data, combat: data.combat.map(x => x.id === id ? { ...x, cond: [...(x.cond || []).filter(c => c !== cond), cond] } : x) })); setCondDropId(null); };
+  const rmCombCond = (id, idx) => { g.update(data => ({ ...data, combat: data.combat.map(x => x.id === id ? { ...x, cond: (x.cond || []).filter((_, i) => i !== idx) } : x) })); };
+
+  return (
+    <>
+      <div onClick={onClose} style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 280ms ease", zIndex: 60 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 61, transform: open ? "translateY(0)" : "translateY(102%)", transition: "transform 380ms cubic-bezier(.2,.9,.2,1)", background: "var(--bg-2)", borderTop: "1px solid var(--line)", borderTopLeftRadius: 24, borderTopRightRadius: 24, boxShadow: "0 -20px 60px rgba(0,0,0,0.5)", padding: "10px 32px 28px", maxHeight: "72%", display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: "2px 0 10px" }}><div style={{ width: 64, height: 5, borderRadius: 4, background: "var(--line)" }} /></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ display: "flex", background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: 12, padding: 3 }}>
+            {[["roll","Dice"],["init","Initiative"]].map(([k,l]) => <button key={k} onClick={() => setTab(k)} className="btn btn-ghost" style={{ padding: "7px 18px", borderRadius: 9, border: "none", background: tab === k ? "var(--accent)" : "transparent", color: tab === k ? "#fff" : "var(--text-dim)", fontWeight: tab === k ? 600 : 400 }}>{l}</button>)}
+          </div>
+          <div style={{ flex: 1 }} />
+          <button className="btn btn-ghost btn-icon" onClick={() => setSecretRoll(!secretRoll)} title={secretRoll ? "Secret roll ON — hidden from players" : "Secret roll OFF"}><Icon name="eye" size={18} style={{ color: secretRoll ? "var(--danger)" : "var(--text-faint)" }} /></button>
+          {secretRoll && <span className="tag" style={{ borderColor: "var(--danger)", color: "var(--danger)", fontSize: 10 }}>SECRET</span>}
+          <button className="btn btn-ghost btn-icon" onClick={() => setSound(!sound)} title="sound"><Icon name={sound ? "sound" : "soundOff"} size={18} style={{ color: sound ? "var(--accent)" : "var(--text-faint)" }} /></button>
+          <button className="btn btn-ghost btn-icon" onClick={onClose}><Icon name="chevronDown" size={18} /></button>
+        </div>
+
+        {tab === "roll" ? (
+          <div className="scroll" style={{ marginTop: 14, minHeight: 0 }}>
+            <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+              <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: 10, padding: "8px 12px" }}>
+                <Icon name="dice" size={16} style={{ color: "var(--text-faint)" }} />
+                <input value={exprInput} onChange={e => setExprInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && exprInput.trim()) rollExpression(exprInput.trim()); }} placeholder="2d6+3, 4d6dl1…" style={{ flex: 1, background: "transparent", border: "none", color: "var(--text)", fontFamily: "JetBrains Mono, monospace", fontSize: 14, outline: "none" }} />
+              </div>
+              <button className="btn btn-primary" onClick={() => exprInput.trim() && rollExpression(exprInput.trim())} disabled={!exprInput.trim()}>Roll</button>
+            </div>
+            <div style={{ display: "flex", gap: 18, justifyContent: "center", flexWrap: "wrap" }}>
+              {DICE.map(d => { const on = counts[d] > 0; return (<div key={d} style={{ textAlign: "center" }}>
+                <button onClick={() => bump(d, 1)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, transform: rolling && on ? `rotate(${(spin * 47) % 360}deg)` : "none", transition: rolling ? "transform 55ms linear" : "transform 200ms ease" }}><DieShape d={d} size={56} active={on} value={rolling && on ? rollDie(SIDES[d]) : (on ? counts[d] + d : null)} /></button>
+                <div className="mono" style={{ fontSize: 11, color: "var(--text-faint)", marginTop: 4, display: "flex", gap: 8, justifyContent: "center" }}><span onClick={() => bump(d, -1)} style={{ cursor: "pointer" }}>−</span><span style={{ color: on ? "var(--accent)" : "var(--text-faint)" }}>{counts[d] || 0}</span><span onClick={() => bump(d, 1)} style={{ cursor: "pointer" }}>+</span></div>
+              </div>); })}
+            </div>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", justifyContent: "center", marginTop: 18, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: 10, padding: "6px 12px" }}><span className="kicker">MOD</span><Stepper value={mod} onChange={setMod} min={-20} max={40} /></div>
+              <button className="btn" onClick={() => setAdv(adv === "adv" ? null : "adv")} style={{ borderColor: adv === "adv" ? "var(--jade)" : "var(--line)", color: adv === "adv" ? "var(--jade)" : "var(--text-dim)" }}>ADV</button>
+              <button className="btn" onClick={() => setAdv(adv === "dis" ? null : "dis")} style={{ borderColor: adv === "dis" ? "var(--danger)" : "var(--line)", color: adv === "dis" ? "var(--danger)" : "var(--text-dim)" }}>DIS</button>
+              <button className="btn btn-primary" style={{ fontSize: 16, padding: "11px 30px" }} onClick={doRoll} disabled={selected.length === 0}><Icon name="dice" size={18} /> {rolling ? "Rolling…" : "Roll"}</button>
+            </div>
+            <div style={{ minHeight: 80, marginTop: 16, display: "grid", placeItems: "center" }}>
+              {result && (<div style={{ textAlign: "center", animation: "popIn 280ms ease" }}>
+                <div className="display" style={{ fontSize: 52, lineHeight: 1, textShadow: "var(--glow)", color: result.isCrit ? "var(--gold)" : result.isNat1 ? "var(--danger)" : "var(--accent)" }}>{result.total}</div>
+                {result.isCrit && <div style={{ fontFamily: "Cinzel, serif", fontSize: 16, color: "var(--gold)", marginTop: 4 }}>★ NATURAL 20 ★</div>}
+                {result.isNat1 && <div style={{ fontFamily: "Cinzel, serif", fontSize: 16, color: "var(--danger)", marginTop: 4 }}>☠ NATURAL 1 ☠</div>}
+                <button className="btn btn-ghost" style={{ marginTop: 6, fontSize: 12 }} onClick={copyResult}><Icon name="copy" size={14} /> {copied ? "Copied!" : "Copy"}</button>
+              </div>)}
+            </div>
+            <div className="rule-gold" style={{ margin: "8px 0 12px" }}>Favorites</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+              {favorites.map(f => <button key={f.id} className="tag" style={{ cursor: "pointer", padding: "6px 12px", fontSize: 12 }} onClick={() => rollExpression(f.expr)}>★ {f.label} <span style={{ color: "var(--text-faint)" }}>{f.expr}</span></button>)}
+              {favorites.length === 0 && <span className="tag" style={{ color: "var(--text-faint)" }}>no saved rolls</span>}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", margin: "16px 0 10px" }}><div className="rule-gold" style={{ flex: 1, margin: 0 }}>History</div>{history.length > 0 && <button className="btn btn-ghost" style={{ fontSize: 11, padding: "4px 10px" }} onClick={clearHistory}><Icon name="trash" size={13} /> Clear</button>}</div>
+            <div className="mono" style={{ fontSize: 12, color: "var(--text-dim)", lineHeight: 2 }}>
+              {history.length === 0 && <div style={{ color: "var(--text-faint)" }}>No rolls yet.</div>}
+              {history.map((h, i) => (<div key={i} style={{ display: "flex", gap: 10, borderBottom: "1px solid var(--line-soft)", padding: "2px 0", color: h.isCrit ? "var(--gold)" : h.isNat1 ? "var(--danger)" : "var(--text-dim)" }}>{h.secret && <span style={{ color: "var(--danger)", fontSize: 10, flexShrink: 0 }}>🔒</span>}<span style={{ width: 100 }}>{h.expr}</span><span style={{ flex: 1, color: h.isCrit ? "var(--gold)" : h.isNat1 ? "var(--danger)" : "var(--accent)" }}>{h.detail}{h.isCrit ? " ★" : ""}{h.isNat1 ? " ☠" : ""}</span><span style={{ color: "var(--text-faint)" }}>{h.secret ? "secret" : h.who} · {h.t}</span></div>))}
+            </div>
+          </div>
+        ) : (
+          <div className="scroll" style={{ marginTop: 14, minHeight: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, flexWrap: "wrap" }}>
+              <span className="kicker">Turn order</span><span className="tag tag-accent">Round {combatRound}</span>
+              <div style={{ flex: 1 }} />
+              <button className="btn btn-ghost" onClick={autoRollInit} title="Roll d20 for everyone" disabled={ordered.length === 0}><Icon name="wand" size={15} /> Auto-roll</button>
+              <button className="btn btn-ghost" onClick={prevTurn} disabled={ordered.length === 0}><Icon name="undo" size={15} /></button>
+              <button className="btn btn-primary" onClick={nextTurn} disabled={ordered.length === 0}>Next <Icon name="chevron" size={15} /></button>
+            </div>
+            {ordered.length === 0 && <div style={{ padding: "8px 0", color: "var(--text-dim)", fontSize: 14 }}>No combatants — add some below.</div>}
+            {ordered.map((c, i) => {
+              const active = i === (combatTurn % Math.max(1, ordered.length));
+              return (<div key={c.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 10, marginBottom: 4, background: active ? "var(--accent-soft)" : "transparent", border: "1px solid", borderColor: active ? "var(--accent)" : "transparent", flexWrap: "wrap" }}>
+                <span className="mono" style={{ width: 20, color: "var(--text-faint)", fontSize: 12 }}>{i+1}</span>
+                <Token label={(c.name||"?")[0]} kind={c.kind} size={28} dead={(c.hp||0) <= 0} />
+                <div style={{ minWidth: 80, flex: 1 }}>
+                  <div style={{ fontSize: 13, fontFamily: active ? "Cinzel, serif" : "Spectral, serif" }}>{c.name}{active && <span className="tag tag-accent" style={{ marginLeft: 6, fontSize: 9 }}>active</span>}</div>
+                  {/* Conditions */}
+                  <div style={{ display: "flex", gap: 3, flexWrap: "wrap", marginTop: 2 }}>
+                    {(c.cond||[]).map((cd, j) => <span key={j} className="tag" style={{ fontSize: 9, padding: "1px 5px", cursor: "pointer" }} onClick={() => rmCombCond(c.id, j)} title="Click to remove">{cd} ×</span>)}
+                    {condDropId === c.id ? (
+                      <select autoFocus style={{ ...selectStyle, fontSize: 10, padding: "2px 4px", width: 100 }} onChange={e => addCombCond(c.id, e.target.value)} onBlur={() => setCondDropId(null)} defaultValue="">
+                        <option value="">pick…</option>{COMMON_CONDITIONS.filter(x => !(c.cond||[]).includes(x)).map(x => <option key={x}>{x}</option>)}
+                      </select>
+                    ) : (
+                      <button className="tag" style={{ cursor: "pointer", fontSize: 9, padding: "1px 5px", borderStyle: "dashed" }} onClick={() => setCondDropId(c.id)}>+cond</button>
+                    )}
+                  </div>
+                </div>
+                {(c.max||0) > 0 && <><HPBar hp={c.hp||0} max={c.max} w={50} /><span className="mono" style={{ fontSize: 10, color: "var(--text-faint)", width: 40 }}>{c.hp}/{c.max}</span>
+                  <button className="btn btn-ghost btn-icon" style={{ width: 22, height: 22 }} onClick={() => setCombatHp(c.id, (c.hp||0) - 1)}><Icon name="x" size={10} /></button>
+                  <button className="btn btn-ghost btn-icon" style={{ width: 22, height: 22 }} onClick={() => setCombatHp(c.id, (c.hp||0) + 1)}><Icon name="plus" size={10} /></button>
+                </>}
+                <span className="kicker" style={{ fontSize: 9 }}>INIT</span><Stepper value={c.init} onChange={v => setInit(c.id, v)} min={0} max={40} />
+                <button className="btn btn-ghost btn-icon" style={{ width: 22, height: 22, color: "var(--danger)" }} onClick={() => removeCombatant(c.id)}><Icon name="x" size={10} /></button>
+              </div>);
+            })}
+            <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+              <button className="btn" onClick={() => setAddCombModal(true)} style={{ flex: 1, justifyContent: "center" }}><Icon name="plus" size={15} /> Add combatant</button>
+              {ordered.length > 0 && <button className="btn" onClick={() => setConfirmReset(true)} style={{ color: "var(--danger)", borderColor: "var(--danger)" }}><Icon name="refresh" size={15} /> Reset</button>}
+            </div>
+          </div>
+        )}
+        <AddCombatantModal open={addCombModal} onSave={addCombSave} onClose={() => setAddCombModal(false)} />
+        <ConfirmModal open={confirmReset} heading="Reset Combat?" body="Clear all combatants and reset to round 1?" confirmLabel="Reset" cancelLabel="Keep" onCancel={() => setConfirmReset(false)} onConfirm={resetCombat} />
+      </div>
+    </>
+  );
+}
+
+/* ============================================================
+   APP SHELL (v3: keyboard shortcuts)
+   ============================================================ */
+const TABS = [
+  { key: "home", label: "Home", icon: "home" },
+  { key: "campaign", label: "Campaign", icon: "book" },
+  { key: "encounter", label: "Encounters", icon: "swords" },
+  { key: "notepad", label: "Notes", icon: "pen" },
+  { key: "tools", label: "DM Tools", icon: "spark" },
+];
+const HIFI_DEFAULTS = { theme: "dragon", density: "regular", ambient: true, anim: "full", sound: true };
+
+function AmbientMotes({ on, theme }) {
+  if (!on) return null;
+  return (<div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 2 }}>
+    {Array.from({ length: 16 }).map((_, i) => { const left = (i * 61) % 100; const dur = 6 + (i % 5) * 1.6; const delay = (i * 0.7) % 6; const sz = 2 + (i % 4);
+      return (<span key={i} style={{ position: "absolute", left: `${left}%`, bottom: -10, width: sz, height: sz, borderRadius: "50%", background: theme === "arcane" ? "var(--accent)" : theme === "minimal" ? "transparent" : "var(--gold)", boxShadow: "0 0 6px currentColor", color: theme === "arcane" ? "var(--accent)" : "var(--gold)", "--mote-op": theme === "minimal" ? 0 : 0.55, animation: `floatUp ${dur}s linear ${delay}s infinite` }} />);
+    })}
+  </div>);
+}
+
+function TabBtn({ x, tab, setTab }) {
+  const active = tab === x.key;
+  return (<button onClick={() => setTab(x.key)} className="tabbtn" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, cursor: "pointer", background: active ? "var(--accent-soft)" : "transparent", border: "none", borderRadius: 13, padding: "9px 16px", color: active ? "var(--accent)" : "var(--text-dim)", transition: "background 160ms ease", minWidth: 64 }}>
+    <Icon name={x.icon} size={21} stroke={active ? 1.9 : 1.6} />
+    <span style={{ fontSize: 11, fontFamily: "Spectral, serif", fontWeight: active ? 600 : 400 }}>{x.label}</span>
+  </button>);
+}
+
+function KeyboardShortcutsHelp({ open, onClose }) {
+  if (!open) return null;
+  const shortcuts = [["1-5","Switch tabs"],["D","Open dice roller"],["N","New note"],["?","This help"],["Esc","Close panel/modal"]];
+  return (<div onClick={onClose} style={{ position: "absolute", inset: 0, zIndex: 130, background: "rgba(0,0,0,0.62)", display: "grid", placeItems: "center", padding: 20 }}>
+    <div onClick={e => e.stopPropagation()} className="panel-raised" style={{ maxWidth: 380, width: "100%", padding: 24, animation: "modalIn 220ms ease" }}>
+      <h2 style={{ fontSize: 20, marginBottom: 16 }}>Keyboard Shortcuts</h2>
+      {shortcuts.map(([k,d]) => (<div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid var(--line-soft)" }}><span className="mono" style={{ fontSize: 13, color: "var(--accent)" }}>{k}</span><span style={{ fontSize: 14, color: "var(--text-dim)" }}>{d}</span></div>))}
+      <button className="btn" onClick={onClose} style={{ width: "100%", marginTop: 16, justifyContent: "center" }}>Close</button>
+    </div>
+  </div>);
+}
+
+function AppInner() {
+  const g = useGame();
+  const [t, setTweak] = useTweaks(HIFI_DEFAULTS);
+  const [tab, setTab] = useState("home");
+  const [dice, setDice] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [showHelp, setShowHelp] = useState(false);
+
+  const FRAME_W = 1242, FRAME_H = 931;
+  useEffect(() => {
+    const fit = () => { const pad = 32; setScale(Math.min((window.innerWidth - pad) / FRAME_W, (window.innerHeight - pad) / FRAME_H, 1)); };
+    fit(); window.addEventListener("resize", fit); return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.isContentEditable) return;
+      if (e.key === "?" || (e.key === "/" && e.shiftKey)) { e.preventDefault(); setShowHelp(h => !h); }
+      else if (e.key === "Escape") { setDice(false); setShowHelp(false); }
+      else if (e.key === "d" || e.key === "D") { e.preventDefault(); setDice(d => !d); }
+      else if (e.key >= "1" && e.key <= "5") { e.preventDefault(); setTab(TABS[parseInt(e.key) - 1].key); }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  const screenTitle = TABS.find(x => x.key === tab)?.label || "";
+  const screenKey = g.currentId + ":" + (g.current.rev || 0);
+
+  const screens = {
+    home: <HomeScreen go={setTab} openDice={() => setDice(true)} />,
+    campaign: <CampaignScreen openDice={() => setDice(true)} />,
+    encounter: <EncounterScreen openDice={() => setDice(true)} />,
+    notepad: <NotepadScreen />,
+    tools: <DMToolsScreen openDice={() => setDice(true)} />,
+    theme: <ThemeScreen theme={t.theme} setTheme={v => setTweak("theme", v)} />,
+  };
+
+  return (
+    <div style={{ width: "100vw", height: "100vh", display: "grid", placeItems: "center", overflow: "hidden", background: "radial-gradient(120% 120% at 50% 0%, #1a1410, #0a0807)" }}>
+      <div style={{ width: FRAME_W * scale, height: FRAME_H * scale }}>
+        <div style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+          <div style={{ width: "100%", height: "100%", borderRadius: 38, padding: 14, background: "#0c0a09", boxShadow: "0 0 0 2px #2a2420, 0 40px 100px rgba(0,0,0,0.7)" }}>
+            <div className="dmc tex" data-theme={t.theme} data-density={t.density} data-ambient={t.ambient ? "on" : "off"} data-anim={t.anim}
+              style={{ width: "100%", height: "100%", borderRadius: 26, overflow: "hidden", position: "relative", background: "var(--bg-1)", display: "flex", flexDirection: "column" }}>
+              <AmbientMotes on={t.ambient} theme={t.theme} />
+              <div style={{ height: 60, flexShrink: 0, borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 16, padding: "0 24px", position: "relative", zIndex: 5, background: "color-mix(in srgb, var(--bg-1) 86%, transparent)", backdropFilter: "blur(8px)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <svg width="26" height="26" viewBox="0 0 24 24"><polygon points="12,1 21,6 21,16 12,23 3,16 3,6" fill="none" stroke="var(--accent)" strokeWidth="1.5" /><circle cx="12" cy="11.5" r="3" fill="none" stroke="var(--gold)" strokeWidth="1.3" /></svg>
+                  <span style={{ fontFamily: "Cinzel, serif", fontSize: 16, letterSpacing: "0.04em" }}>DM Companion</span>
+                </div>
+                <span style={{ width: 1, height: 22, background: "var(--line)" }} /><span className="kicker">{screenTitle}</span>
+                <div style={{ flex: 1 }} />
+                <select className="game-select" value={g.currentId} onChange={e => g.switchGame(e.target.value)}>{g.games.map(gm => <option key={gm.id} value={gm.id}>{gm.name || "Untitled"}</option>)}</select>
+                <button className="btn btn-ghost btn-icon" onClick={() => setTab("theme")} title="Atmosphere"><Icon name="gear" size={18} /></button>
+              </div>
+              <div style={{ flex: 1, minHeight: 0, position: "relative", zIndex: 3 }}><div key={screenKey} style={{ height: "100%" }}>{screens[tab]}</div></div>
+              <div style={{ position: "absolute", left: 0, right: 0, bottom: 18, display: "flex", justifyContent: "center", zIndex: 50, pointerEvents: "none" }}>
+                <div className="dmc-tab-bar" style={{ display: "flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--bg-3) 92%, transparent)", border: "1px solid var(--line)", borderRadius: 18, padding: 7, boxShadow: "var(--shadow)", backdropFilter: "blur(12px)", pointerEvents: "auto" }}>
+                  {TABS.slice(0,2).map(x => <TabBtn key={x.key} x={x} tab={tab} setTab={setTab} />)}
+                  <button onClick={() => setDice(true)} className="dice-fab" title="Dice (D)" style={{ width: 56, height: 56, borderRadius: 16, margin: "0 4px", cursor: "pointer", background: "linear-gradient(180deg, var(--accent), var(--accent-2))", border: "1px solid var(--accent-2)", display: "grid", placeItems: "center", color: "#fff", boxShadow: "0 8px 22px -6px var(--accent)" }}><Icon name="dice" size={26} stroke={1.8} /></button>
+                  {TABS.slice(2).map(x => <TabBtn key={x.key} x={x} tab={tab} setTab={setTab} />)}
+                </div>
+              </div>
+              <DiceDrawer open={dice} onClose={() => setDice(false)} sound={t.sound} setSound={v => setTweak("sound", v)} />
+              <KeyboardShortcutsHelp open={showHelp} onClose={() => setShowHelp(false)} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <TweaksPanel>
+        <TweakSection label="World" />
+        <TweakSelect label="Theme" value={t.theme} options={[{value:"dragon",label:"Dragon"},{value:"parchment",label:"Parchment"},{value:"arcane",label:"Arcane Crystal"},{value:"minimal",label:"Minimal Modern"},{value:"cyberpunk",label:"Cyberpunk"},{value:"forest",label:"Forest Green"},{value:"swamp",label:"Swamp"},{value:"candy",label:"Candy Fantasy"},{value:"embers",label:"Embers"},{value:"cave",label:"Cave"},{value:"darkroyal",label:"Dark Royalty"},{value:"whiteroyal",label:"White Royalty"}]} onChange={v => setTweak("theme", v)} />
+        <TweakSection label="Comfort" />
+        <TweakRadio label="Density" value={t.density} options={["compact","regular","comfy"]} onChange={v => setTweak("density", v)} />
+        <TweakRadio label="Animation" value={t.anim} options={["off","subtle","full"]} onChange={v => setTweak("anim", v)} />
+        <TweakToggle label="Ambient effects" value={t.ambient} onChange={v => setTweak("ambient", v)} />
+        <TweakToggle label="Sound" value={t.sound} onChange={v => setTweak("sound", v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+
+function App() { return <GameProvider><AppInner /></GameProvider>; }
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
